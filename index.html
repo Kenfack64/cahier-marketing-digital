@@ -2,1673 +2,326 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DIGITAL SWITCH CMR — Système et plateforme de marketing digital omnicanal multi-entreprises avec assistance intelligente pour apporter, qualifier et convertir des clients depuis plusieurs sources.">
-<meta name="theme-color" content="#071426">
-<title>DIGITAL SWITCH CMR — Système omnicanal multi-entreprises & acquisition client</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIGITAL SWITCH CM | Marketing omnicanal pour PME, cahier des charges v0.2</title>
+<meta name="description" content="Système de marketing omnicanal multi-entreprises : capter, qualifier et convertir des clients depuis plusieurs sources. Projet en étude, pilote manuel prévu.">
+<meta property="og:title" content="DIGITAL SWITCH CM, marketing omnicanal pour PME">
+<meta property="og:description" content="Capter, qualifier et mesurer les clients de chaque entreprise, depuis plusieurs sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2343b7ff'/%3E%3Ctext x='50' y='67' font-size='46' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23071426'%3EDS%3C/text%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#071426;--bg2:#0a1d34;--panel:#0e2239;--panel2:#122b47;
-  --line:rgba(173,207,238,.15);--text:#f4f8fc;--muted:#a9bbce;
-  --blue:#43b7ff;--cyan:#73e0e5;--gold:#ffc96b;--green:#22c55e;--red:#ff6b6b;--teal:#14b8a6;
-  --shadow:0 24px 70px rgba(0,0,0,.32);--radius:22px;--max:1240px
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:radial-gradient(circle at 82% 4%,rgba(27,114,170,.16),transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#071426;--p:#0e2239;--l:rgba(173,207,238,.16);--m:#a9bbce;--c:#73e0e5;--g:#4ade80}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:#f4f8fc;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-.container{width:min(var(--max),calc(100% - 40px));margin:auto}
-.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:.77rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-.eyebrow:before{content:"";width:25px;height:2px;background:var(--cyan)}
-h1,h2,h3,h4,p{margin-top:0}
-h1{font-size:clamp(2.6rem,5.8vw,5.2rem);line-height:1.03;letter-spacing:-.05em;margin:20px 0}
-h2{font-size:clamp(1.95rem,3.8vw,3.2rem);line-height:1.12;letter-spacing:-.04em;margin:14px 0}
-h3{line-height:1.25}
-.gradient{background:linear-gradient(100deg,#fff 5%,#70d6ff 55%,#8fe6d8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.muted{color:var(--muted)}
-.section{padding:92px 0}
-.section-head{max-width:780px;margin-bottom:38px}
-.section-head p{color:var(--muted);font-size:1.04rem;max-width:700px}
-
-/* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:11px;border:1px solid transparent;font-weight:800;transition:.2s;cursor:pointer}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(110deg,#10b981,#2dd4bf);color:#04151c;box-shadow:0 8px 24px rgba(20,184,166,.22)}
-.btn-blue{background:linear-gradient(110deg,#3aaeff,#55d4db);color:#061729;box-shadow:0 10px 28px rgba(67,183,255,.2)}
-.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.04);color:var(--text)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-.btn-small{padding:8px 13px;font-size:.82rem;border-radius:9px}
-
-/* Navigation */
-.nav-wrap{position:sticky;top:0;z-index:40;background:rgba(7,20,38,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}
-.brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#44baff,#6ce0d8);display:grid;place-items:center;color:#071426;font-weight:900;font-size:1.02rem;box-shadow:0 8px 24px rgba(67,183,255,.2)}
-.brand small{display:block;color:var(--muted);font-size:.56rem;letter-spacing:.19em;margin-top:-3px}
-.nav-links{display:flex;align-items:center;gap:16px;font-size:.83rem;color:#c5d4e2}
-.nav-links a{transition:.2s;position:relative;padding:4px 0;white-space:nowrap}
-.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
-.nav-links a.active:after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--cyan);border-radius:2px}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px;cursor:pointer}
-
-/* Hero */
-.hero{padding:76px 0 64px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:42px}
-.hero-copy>p{font-size:1.06rem;color:#b6c8d9;max-width:620px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
-.trustline{display:flex;align-items:center;gap:12px;color:#8fa7bd;font-size:.84rem}
-.trust-dots{display:flex}
-.trust-dots i{width:9px;height:9px;border-radius:50%;background:var(--cyan);margin-right:4px;box-shadow:0 0 15px rgba(115,224,229,.5)}
-.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
-.strip-item{border-top:1px solid var(--line);padding-top:16px}
-.strip-item b{display:block;font-size:1.05rem}
-.strip-item span{font-size:.8rem;color:var(--muted)}
-
-/* Aperçu Hero */
-.hero-visual{position:relative;min-width:0}
-.browser{border:1px solid rgba(166,205,237,.22);background:#081726;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.browser-top{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:6px;background:#0b1e32}
-.browser-top i{width:8px;height:8px;border-radius:50%;background:#3c556e}
-.browser-url{margin:auto;background:#11263d;border-radius:6px;color:#86a1b9;font-size:.64rem;padding:3px 28px}
-.hero-app{display:grid;grid-template-columns:145px 1fr;min-height:350px}
-.hero-side{background:#09192a;border-right:1px solid var(--line);padding:12px 8px;font-size:.62rem}
-.hero-side-title{color:#6e88a0;font-weight:800;letter-spacing:.12em;font-size:.54rem;padding:4px 8px 10px}
-.hero-nav-item{padding:7px 8px;border-radius:7px;color:#9ab2c8;margin-bottom:2px;display:flex;align-items:center;gap:6px}
-.hero-nav-item.active{background:rgba(20,184,166,.16);color:#5eead4;font-weight:700;border-left:2px solid #2dd4bf}
-.hero-main{padding:14px;background:#071321;min-width:0}
-.hero-app-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.hero-app-head strong{font-size:.88rem;display:block}
-.hero-app-head small{font-size:.62rem;color:#7e98b0}
-.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
-.hkpi{background:#0c1f34;border:1px solid var(--line);border-radius:9px;padding:9px}
-.hkpi .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.hkpi .badge{font-size:.52rem;padding:2px 5px;border-radius:99px;background:rgba(34,197,94,.16);color:#4ade80;font-weight:700}
-.hkpi b{font-size:.86rem;display:block}
-.hkpi span{font-size:.55rem;color:#859eb5}
-.hero-mini-table{background:#0c1f34;border:1px solid var(--line);border-radius:10px;padding:10px}
-.hero-mini-row{display:grid;grid-template-columns:1.6fr .9fr 1fr .6fr;gap:6px;align-items:center;font-size:.6rem;padding:7px 4px;border-bottom:1px solid rgba(173,207,238,.08)}
-.hero-mini-row:last-child{border-bottom:none}
-.hero-mini-head{color:#7c97b0;font-weight:700;font-size:.55rem}
-.mini-bar{height:5px;background:#162f49;border-radius:99px;overflow:hidden;margin-top:3px}
-.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
-.health-pill{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.58rem;font-weight:800;background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
-
-/* Grilles & Cartes */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:linear-gradient(145deg,rgba(19,44,70,.92),rgba(11,28,46,.9));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 12px 35px rgba(0,0,0,.14);transition:border-color .25s}
-.card:hover{border-color:rgba(115,224,229,.32)}
-.card p{color:var(--muted);margin-bottom:0}
-.icon-box{width:44px;height:44px;border-radius:13px;background:rgba(67,183,255,.12);border:1px solid rgba(67,183,255,.18);display:grid;place-items:center;color:var(--cyan);font-size:1.2rem;margin-bottom:16px}
-.problem-card{min-height:205px}
-.problem-card h3{margin-bottom:8px}
-.pill{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#b7d2e7;font-size:.72rem;background:rgba(255,255,255,.03)}
-
-/* Solution */
-.solution-band{background:linear-gradient(120deg,rgba(32,119,164,.16),rgba(49,190,181,.08));border-block:1px solid var(--line)}
-.solution-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:48px;align-items:center}
-.solution-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.solution-point{padding:18px;background:rgba(9,28,47,.7);border:1px solid var(--line);border-radius:15px}
-.solution-point b{display:block;margin-bottom:5px;color:var(--cyan)}
-.solution-point span{font-size:.86rem;color:var(--muted)}
-
-/* Canaux */
-.channel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.channel{padding:17px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(17,42,66,.68);min-height:108px;transition:.2s}
-.channel:hover{background:rgba(24,57,89,.85);transform:translateY(-2px)}
-.channel .symbol{font-size:1.25rem;display:block;margin-bottom:8px}
-.channel b{display:block;font-size:.9rem}
-.channel small{color:var(--muted)}
-
-/* Adaptabilité Multi-Secteurs */
-.sector-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.sector-btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:#0d2137;color:#c0d2e2;font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s}
-.sector-btn:hover{border-color:var(--cyan)}
-.sector-btn.active{background:linear-gradient(110deg,rgba(58,174,255,.22),rgba(85,212,219,.15));border-color:var(--cyan);color:#fff}
-.sector-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;background:rgba(11,28,46,.75);border:1px solid var(--line);border-radius:var(--radius);padding:24px;animation:fadeIn .25s ease}
-.sector-block{background:#09192b;border:1px solid var(--line);border-radius:14px;padding:18px}
-.sector-block small{display:block;color:var(--cyan);font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-.sector-block p{font-size:.9rem;color:#d6e4f0;margin:0}
-
-/* Assistance Intelligente (IA) */
-.ai-section{background:linear-gradient(135deg,rgba(20,184,166,.08),rgba(56,189,248,.07));border-block:1px solid var(--line)}
-.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
-.ai-card{background:#0b1f34;border:1px solid rgba(115,224,229,.2);border-radius:18px;padding:22px}
-.ai-card .tag-ia{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#5eead4;background:rgba(20,184,166,.14);padding:3px 9px;border-radius:99px;margin-bottom:10px}
-.ai-card h3{font-size:1.05rem;margin-bottom:8px}
-.ai-card p{font-size:.88rem;color:var(--muted);margin:0}
-
-.ai-playground{background:#081726;border:1px solid rgba(115,224,229,.28);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-.ai-scenarios{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}
-.ai-sc-btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#0d2238;color:#c5d8e8;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s}
-.ai-sc-btn:hover{border-color:#5eead4}
-.ai-sc-btn.active{background:rgba(20,184,166,.18);border-color:#5eead4;color:#fff}
-.ai-output-box{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;background:#0c1f34;border:1px solid var(--line);border-radius:16px;padding:20px;animation:fadeIn .25s ease}
-.ai-input-col,.ai-result-col{background:#081625;border:1px solid rgba(173,207,238,.12);border-radius:12px;padding:16px}
-.ai-col-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);margin-bottom:8px;display:block}
-.ai-result-col .ai-col-label{color:#5eead4}
-.ai-bullets{padding-left:18px;margin:10px 0 0;color:#d6e6f5;font-size:.88rem}
-.ai-bullets li{margin:6px 0}
-.ai-custom-bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.ai-custom-input{flex:1;min-width:220px;background:#0c1f34;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#fff;font-size:.85rem;outline:none}
-.ai-custom-input:focus{border-color:#5eead4}
-.ai-guardrail{margin-top:14px;font-size:.78rem;color:#9cb4ca;border-top:1px solid var(--line);padding-top:12px}
-
-/* Processus */
-.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
-.process-step{position:relative;padding:20px 16px;border:1px solid var(--line);border-radius:16px;background:#0d2137;counter-increment:step}
-.process-step:before{content:"0" counter(step);display:block;color:var(--cyan);font-size:.8rem;font-weight:900;margin-bottom:14px}
-.process-step:not(:last-child):after{content:"";position:absolute;right:-13px;top:34px;width:13px;border-top:1px dashed #5c819c}
-.process-step h3{font-size:1rem}
-.process-step p{font-size:.82rem;color:var(--muted);margin:0}
-
-/* WORKSPACE COMPLET */
-.showcase{background:#06111e;border-block:1px solid var(--line)}
-.workspace-shell{border:1px solid rgba(148,187,222,.22);border-radius:18px;background:#071320;box-shadow:var(--shadow);overflow:hidden}
-.ws-topbar{background:#0b1c2e;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.ws-brand-bar{display:flex;align-items:center;gap:10px}
-.ws-brand-badge{background:linear-gradient(135deg,#10b981,#38bdf8);color:#04151c;font-weight:900;padding:5px 9px;border-radius:8px;font-size:.78rem}
-.ws-search{flex:1;max-width:380px;min-width:190px;background:#071320;border:1px solid var(--line);border-radius:9px;padding:7px 12px;color:#fff;font-size:.82rem;outline:none}
-.ws-search:focus{border-color:var(--cyan)}
-.ws-right-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ws-tenant-select{background:#0d2238;border:1px solid rgba(115,224,229,.35);color:#e2f1fc;padding:7px 11px;border-radius:9px;font-size:.78rem;font-weight:700;cursor:pointer;outline:none}
-.ws-user-chip{display:flex;align-items:center;gap:8px;background:#0e253d;border:1px solid var(--line);padding:5px 10px;border-radius:99px;font-size:.74rem}
-.ws-avatar{width:24px;height:24px;border-radius:50%;background:#1e3a5f;display:grid;place-items:center;font-weight:800;color:#7dd3fc;font-size:.68rem}
-
-.ws-body{display:grid;grid-template-columns:215px 1fr;min-height:600px}
-.ws-sidebar{background:#081626;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
-.ws-nav-label{font-size:.62rem;font-weight:800;letter-spacing:.14em;color:#66819b;padding:10px 10px 4px;text-transform:uppercase}
-.ws-nav-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:1px solid transparent;color:#9eb5ca;padding:8px 10px;border-radius:8px;font-size:.8rem;text-align:left;cursor:pointer;transition:.15s}
-.ws-nav-btn:hover{background:rgba(255,255,255,.04);color:#fff}
-.ws-nav-btn.active{background:rgba(16,185,129,.14);border-color:rgba(45,212,191,.28);color:#5eead4;font-weight:700}
-.ws-nav-tag{font-size:.62rem;padding:1px 6px;border-radius:6px;background:rgba(115,224,229,.12);color:#73e0e5}
-
-.ws-main{padding:20px;min-width:0;background:#071321}
-.ws-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px;flex-wrap:wrap}
-.ws-header h3{margin:0;font-size:1.35rem;color:#fff}
-.ws-header p{margin:3px 0 0;font-size:.82rem;color:#8ba4bc}
-.ws-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
-.ws-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.ws-kpi{background:#0c1f34;border:1px solid var(--line);border-radius:12px;padding:15px}
-.ws-kpi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ws-kpi-ico{width:30px;height:30px;border-radius:8px;background:rgba(56,189,248,.12);color:#38bdf8;display:grid;place-items:center;font-size:.88rem;font-weight:800}
-.ws-trend{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(34,197,94,.14);color:#4ade80}
-.ws-trend.target{background:rgba(45,212,191,.14);color:#5eead4}
-.ws-kpi b{font-size:1.38rem;display:block;color:#fff;letter-spacing:-.02em}
-.ws-kpi small{display:block;font-size:.76rem;color:#b4c7d8;margin-top:2px}
-.ws-kpi span{display:block;font-size:.68rem;color:#7690a8;margin-top:2px}
-
-.ws-table-card{background:#0c1f34;border:1px solid var(--line);border-radius:13px;padding:16px}
-.ws-table-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.ws-table-title{display:flex;align-items:center;gap:10px}
-.ws-table-title strong{font-size:1rem}
-.ws-count-pill{background:rgba(20,184,166,.18);color:#5eead4;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px}
-.ws-table-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem;color:#8ba4bc}
-.ws-filter-select{background:#081626;border:1px solid var(--line);color:#d7e7f5;padding:6px 10px;border-radius:8px;font-size:.75rem;cursor:pointer;outline:none}
-
-.table-scroll{width:100%;overflow-x:auto}
-.camp-table{width:100%;border-collapse:collapse;min-width:860px;font-size:.78rem}
-.camp-table th{text-align:left;color:#7b95ae;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line);font-weight:700}
-.camp-table td{padding:12px 8px;border-bottom:1px solid rgba(173,207,238,.08);vertical-align:middle}
-.camp-table tr:hover td{background:rgba(255,255,255,.02)}
-.camp-table tr.paused-row td{opacity:.68}
-
-.toggle-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#09192b;color:#5eead4;display:grid;place-items:center;cursor:pointer;font-size:.82rem}
-.toggle-btn.is-paused{color:#fbbf24;border-color:rgba(251,191,36,.35)}
-.camp-name{font-weight:800;color:#fff;display:block;font-size:.84rem}
-.camp-id{font-size:.66rem;color:#7892aa;display:block;margin-bottom:4px}
-.camp-tags{display:flex;gap:4px;flex-wrap:wrap}
-.ctag{font-size:.62rem;padding:2px 7px;border-radius:6px;font-weight:700;border:1px solid rgba(115,224,229,.22);background:rgba(56,189,248,.1);color:#7dd3fc}
-.ctag.alt{border-color:rgba(45,212,191,.25);background:rgba(20,184,166,.12);color:#5eead4}
-
-.plat-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:7px;font-size:.72rem;font-weight:700;background:#122b46;border:1px solid rgba(173,207,238,.18);color:#e2f1fc;white-space:nowrap}
-.budget-box b{color:#fff;font-size:.8rem;display:block}
-.budget-box span{color:#7d97b0;font-size:.68rem}
-.progress-track{height:5px;width:125px;background:#16314d;border-radius:99px;overflow:hidden;margin-top:5px}
-.progress-fill{height:100%;background:linear-gradient(90deg,#10b981,#38bdf8);border-radius:99px}
-
-.metrics-col{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.7rem;color:#c5d8e8;white-space:nowrap}
-.health-circle{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.76rem;border:2px solid}
-.health-high{color:#4ade80;border-color:#22c55e;background:rgba(34,197,94,.12)}
-.health-mid{color:#5eead4;border-color:#14b8a6;background:rgba(20,184,166,.12)}
-.health-warn{color:#fbbf24;border-color:#f59e0b;background:rgba(245,158,11,.12)}
-
-.row-action-btn{background:#0b1e32;border:1px solid var(--line);color:#b7cde0;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:.72rem}
-.row-action-btn:hover{border-color:var(--cyan);color:#fff}
-
-.stage-pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:.68rem;font-weight:700}
-.stage-new{background:rgba(56,189,248,.16);color:#7dd3fc}
-.stage-qual{background:rgba(45,212,191,.16);color:#5eead4}
-.stage-quote{background:rgba(251,191,36,.16);color:#fcd34d}
-.stage-won{background:rgba(34,197,94,.18);color:#4ade80}
-
-/* Modal création campagne */
-.modal-backdrop{position:fixed;inset:0;background:rgba(2,9,18,.78);backdrop-filter:blur(6px);z-index:60;display:none;place-items:center;padding:18px}
-.modal-backdrop.open{display:grid}
-.modal-card{width:min(540px,100%);background:#0c2036;border:1px solid rgba(115,224,229,.3);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
-.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.mfield{display:grid;gap:5px}
-.mfield.full{grid-column:1/-1}
-.mfield label{font-size:.76rem;color:#b8cde0}
-.mfield input,.mfield select{background:#071423;border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:#fff;font-size:.84rem;outline:none}
-
-/* Architecture, Feuille de route & Configurateur */
-.benefit-list{display:grid;gap:13px;margin-top:20px}
-.benefit{display:flex;gap:13px;align-items:flex-start}
-.check{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:rgba(101,214,161,.13);color:var(--green);display:grid;place-items:center;font-weight:900}
-.benefit p{margin:0;color:var(--muted);font-size:.92rem}
-.benefit b{color:white;display:block;margin-bottom:2px}
-.architecture{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.architecture .card{padding:23px}
-.architecture ul{padding-left:18px;color:var(--muted);font-size:.9rem;margin-bottom:0}
-.architecture li{margin:7px 0}
-.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.role{padding:8px 12px;background:#102a44;border:1px solid var(--line);border-radius:9px;font-size:.8rem;color:#c4d9e9}
-
-.roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-.phase-card{background:#0b1f34;border:1px solid var(--line);border-radius:18px;padding:22px}
-.phase-badge{display:inline-block;padding:4px 10px;border-radius:99px;font-size:.72rem;font-weight:800;background:rgba(67,183,255,.14);color:var(--cyan);margin-bottom:10px}
-.phase-card ul{padding-left:18px;color:var(--muted);font-size:.86rem;margin:10px 0 0}
-.phase-card li{margin:6px 0}
-
-.builder-box{background:linear-gradient(155deg,#0f263e,#0a1a2c);border:1px solid rgba(115,224,229,.25);border-radius:var(--radius);padding:26px;margin-top:28px}
-.chip-group{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 18px}
-.chip{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#09192b;color:#bfd1e2;font-size:.82rem;cursor:pointer;transition:.2s;user-select:none}
-.chip:hover{border-color:var(--cyan)}
-.chip.selected{background:rgba(67,183,255,.18);border-color:var(--cyan);color:white;font-weight:700}
-.builder-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
-
-.pricing-note{border:1px solid rgba(255,201,107,.25);background:rgba(255,201,107,.07);padding:17px 20px;border-radius:14px;color:#e8d6b3;font-size:.88rem;margin-top:26px}
-.cta{padding:68px 0;background:radial-gradient(circle at 80% 50%,rgba(50,172,198,.22),transparent 35%),linear-gradient(120deg,#0d2943,#0b1d32);border-block:1px solid var(--line)}
-.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
-.cta h2{max-width:700px}
-
-/* Contact */
-.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px}
-.contact-info{display:grid;gap:14px;align-content:start}
-.contact-line{padding:16px;border:1px solid var(--line);border-radius:13px;background:#0d2238}
-.contact-line small{display:block;color:var(--muted);font-size:.72rem}
-.contact-line b{overflow-wrap:anywhere}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field{display:grid;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:.78rem;color:#c2d3e2}
-.field input,.field select,.field textarea{width:100%;background:#091b2e;border:1px solid var(--line);border-radius:10px;color:white;padding:12px 13px;font-size:.88rem;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
-.field textarea{min-height:130px;resize:vertical}
-.field select option{background:#0b1d32}
-.form-note{font-size:.74rem;color:#839bb0;grid-column:1/-1}
-.form-status{grid-column:1/-1;padding:12px 15px;border-radius:10px;font-size:.85rem;display:none}
-.form-status.success{display:block;background:rgba(101,214,161,.12);border:1px solid rgba(101,214,161,.35);color:var(--green)}
-.form-status.error{display:block;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:var(--red)}
-
-footer{padding:35px 0 25px;background:#06111f;border-top:1px solid var(--line)}
-.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.footer-top p{max-width:430px;color:var(--muted);font-size:.87rem;margin-top:12px}
-.footer-links{display:flex;flex-wrap:wrap;gap:18px;color:#9eb2c4;font-size:.82rem}
-.footer-links a:hover{color:var(--cyan)}
-.copyright{padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#70869a;font-size:.75rem}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-.reveal.visible{opacity:1;transform:none}
-.backtop{position:fixed;right:20px;bottom:20px;width:43px;height:43px;border-radius:12px;background:#153b59;border:1px solid var(--line);color:white;display:none;place-items:center;z-index:35;cursor:pointer}
-.backtop.show{display:grid}
-
-@keyframes fadeIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-@media(max-width:1024px){
-  .ws-body{grid-template-columns:1fr}
-  .ws-sidebar{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:8px}
-  .ws-nav-label{display:none}
-  .ws-nav-btn{width:auto;white-space:nowrap}
-  .ws-kpis{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:980px){
-  .hero-grid,.solution-grid,.contact-grid,.architecture,.roadmap-grid,.sector-panel,.ai-grid,.ai-output-box,.grid-3,.grid-2{grid-template-columns:1fr}
-  .channel-grid{grid-template-columns:repeat(2,1fr)}
-  .process{grid-template-columns:repeat(2,1fr)}
-  .process-step:nth-child(2):after,.process-step:nth-child(4):after{display:none}
-  .hero-strip{grid-template-columns:repeat(2,1fr)}
-  .hero-kpis{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:760px){
-  .container{width:min(100% - 28px,var(--max))}
-  .section{padding:72px 0}
-  .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#091a2d;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:8px}
-  .nav-actions .btn{display:none}
-  .menu-btn{display:block}
-  .cta-inner,.footer-top,.copyright{flex-direction:column;align-items:flex-start}
-  .form,.modal-grid{grid-template-columns:1fr}
-  .field.full,.mfield.full,.form-note,.form-status{grid-column:auto}
-}
-@media(max-width:480px){
-  .ws-kpis,.channel-grid,.process,.solution-points,.hero-strip{grid-template-columns:1fr}
-  .process-step:after{display:none!important}
-  .hero-app{grid-template-columns:1fr}
-  .hero-side{display:none}
-}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+section{padding:84px 0}
+.alt{background:#0a1d34;border-block:1px solid var(--l)}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;letter-spacing:-.03em;margin:18px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px;max-width:820px}
+h3{font-size:1.08rem;margin-bottom:6px}
+.lead{color:var(--m);max-width:740px;margin-bottom:34px}
+.eye{color:var(--c);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:22px}
+.card p,.card li{color:var(--m);font-size:.93rem}
+.card ul{padding-left:18px;margin-top:8px}
+.btn{display:inline-block;padding:12px 20px;border-radius:11px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.2s;font:inherit;font-weight:800}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:linear-gradient(110deg,#3aaeff,#55d4db);color:#061729}
+.b2{border-color:var(--l);background:rgba(255,255,255,.04);color:#fff}
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(7,20,38,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;white-space:nowrap}
+.brand i{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#44baff,#6ce0d8);color:#071426;display:grid;place-items:center;font-style:normal}
+nav ul{display:flex;gap:16px;list-style:none;font-size:.84rem;color:#c5d4e2;white-space:nowrap}
+nav ul a:hover{color:var(--c)}
+nav .cta{background:var(--c);color:var(--bg);padding:7px 14px;border-radius:9px;font-weight:800}
+.hero{padding:140px 0 70px}
+.note{display:inline-block;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);color:#fcd34d;border-radius:99px;padding:5px 14px;font-size:.8rem;font-weight:700}
+.hero .lead{font-size:1.1rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid var(--l)}
+.stats b{display:block;font-size:1.7rem;color:var(--c)}
+.stats span{color:var(--m);font-size:.85rem}
+ol.steps{list-style:none;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:s;margin-top:14px}
+ol.steps li{counter-increment:s;background:var(--p);border:1px solid var(--l);border-radius:16px;padding:18px}
+ol.steps li:before{content:"0" counter(s);display:block;color:var(--c);font-weight:900;margin-bottom:6px}
+ol.steps b{display:block}
+ol.steps span{color:var(--m);font-size:.85rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+select,input,textarea{background:#091b2e;border:1px solid var(--l);border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:.88rem}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}
+.kpi{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:1.2rem}
+.kpi span{color:var(--m);font-size:.78rem}
+.ts{overflow-x:auto;margin-bottom:22px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.84rem}
+th{text-align:left;color:#7b95ae;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;padding:9px 8px;border-bottom:1px solid var(--l)}
+td{padding:11px 8px;border-bottom:1px solid rgba(173,207,238,.08);color:#d6e4f0;vertical-align:top}
+td small{display:block;color:#7b95ae}
+.off td{opacity:.55}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:700;background:rgba(67,183,255,.15);color:#7dd3fc}
+.pill.w{background:rgba(74,222,128,.18);color:var(--g)}
+.bar{height:5px;width:110px;background:#16314d;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8)}
+.sm{padding:6px 11px;font-size:.78rem;border-radius:8px;border:1px solid var(--l);background:#0b1e32;color:#d7e7f5;cursor:pointer}
+.sm:hover:not(:disabled){border-color:var(--c)}
+.sm:disabled{opacity:.5;cursor:default}
+.sim{display:grid;gap:14px;grid-template-columns:1fr 1.2fr;margin-top:14px}
+.box{background:#081625;border:1px solid var(--l);border-radius:14px;padding:16px}
+.box small{display:block;color:var(--c);font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.box p{font-size:.9rem;color:#d6e6f5}
+.box li{margin:6px 0 0 18px;font-size:.9rem;color:#d6e6f5}
+form{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+form .f{grid-column:1/-1}
+label{font-size:.78rem;color:#c2d3e2;display:grid;gap:5px}
+textarea{min-height:110px;resize:vertical}
+.st{grid-column:1/-1;font-size:.86rem;display:none;padding:10px 13px;border-radius:10px}
+.st.ok{display:block;background:rgba(74,222,128,.12);color:var(--g)}
+.st.err{display:block;background:rgba(255,107,107,.12);color:#ff8a8a}
+.info{display:grid;gap:12px;align-content:start}
+.info div{padding:14px 16px;border:1px solid var(--l);border-radius:13px;background:var(--p)}
+.info small{display:block;color:var(--m);font-size:.72rem}
+footer{padding:30px 0;border-top:1px solid var(--l);color:#7d93a8;font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media(max-width:760px){section{padding:64px 0}.sim,form{grid-template-columns:1fr}nav ul li:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="nav-wrap">
-  <nav class="container">
-    <a class="brand" href="#accueil">
-      <span class="brand-mark">DS</span>
-      <span>DIGITAL SWITCH CMR<small>STRATÉGIE · DIGITAL · CROISSANCE</small></span>
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#vision">Constats</a>
-      <a href="#solutions">Système</a>
-      <a href="#secteurs">Multi-secteurs</a>
-      <a href="#ia-assistance">Assistance IA</a>
-      <a href="#plateforme">Application</a>
-      <a href="#fonctionnement">Architecture</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="nav-actions">
-      <a class="btn btn-blue btn-small" href="#contact">Cadrer un projet ↗</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-    </div>
-  </nav>
-</div>
+<header>
+<nav class="wrap">
+<a class="brand" href="#hero"><i>DS</i><span>DIGITAL SWITCH CM</span></a>
+<ul>
+<li><a href="#probleme">Problème</a></li><li><a href="#solution">Solution</a></li><li><a href="#apercu">Aperçu</a></li><li><a href="#phasage">Phasage</a></li><li><a href="#modele">Modèle</a></li><li><a href="#risques">Risques</a></li><li><a class="cta" href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero" id="accueil">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy reveal">
-          <span class="eyebrow">Système marketing digital omnicanal</span>
-          <h1>Apporter des clients <span class="gradient">depuis plusieurs sources.</span></h1>
-          <p>DIGITAL SWITCH CMR met en place un système omnicanal capable de promouvoir plusieurs entreprises dans différents secteurs, capter et qualifier les prospects multi-canaux, et piloter la conversion jusqu'au client signé.</p>
-          <div class="hero-actions">
-            <a class="btn btn-blue" href="#plateforme">Tester l'application démo ↗</a>
-            <a class="btn btn-ghost" href="#ia-assistance">Voir l'assistance IA →</a>
-          </div>
-          <div class="trustline"><span class="trust-dots"><i></i><i></i><i></i></span> Acquisition multi-sources · Qualification leads · Assistance IA & espaces cloisonnés.</div>
-        </div>
+<section class="hero" id="hero">
+<div class="wrap">
+<span class="note">Statut : en étude · cahier des charges v0.2</span>
+<h1>Apporter des clients aux PME depuis plusieurs sources, et le prouver par les chiffres.</h1>
+<p class="lead">DIGITAL SWITCH CM capte, qualifie et suit les prospects de chaque entreprise cliente, puis mesure ce que coûte réellement un client. Nous commençons par un pilote manuel, puis nous développons l’outil si le besoin est validé.</p>
+<div class="btns">
+<a class="btn b1" href="#contact">Proposer un pilote</a>
+<a class="btn b2" href="#apercu">Voir l’aperçu de l’outil</a>
+<a class="btn b2" id="gh" hidden target="_blank" rel="noopener">Cahier des charges (GitHub)</a>
+</div>
+<div class="stats">
+<div><b>4</b><span>briques dans le MVP</span></div>
+<div><b>8 semaines</b><span>de pilote manuel</span></div>
+<div><b>3 à 5</b><span>entreprises pilotes</span></div>
+</div>
+</div>
+</section>
 
-        <!-- MINI APERCU HERO -->
-        <div class="hero-visual reveal">
-          <div class="browser">
-            <div class="browser-top"><i></i><i></i><i></i><span class="browser-url">app.digitalswitchcmr.com / campaigns</span></div>
-            <div class="hero-app">
-              <aside class="hero-side">
-                <div class="hero-side-title">NAVIGATION</div>
-                <div class="hero-nav-item">▦ Dashboard</div>
-                <div class="hero-nav-item active">↗ Campaigns</div>
-                <div class="hero-nav-item">✦ AI Insights</div>
-                <div class="hero-nav-item">◉ Audience & Leads</div>
-                <div class="hero-nav-item">▤ Analytics & ROI</div>
-                <div class="hero-nav-item">⚙ Integrations</div>
-              </aside>
-              <div class="hero-main">
-                <div class="hero-app-head">
-                  <div><strong>Campaigns · Pilotage Omnicanal</strong><small>Suivi multi-entreprises & sources d'acquisition</small></div>
-                  <span class="pill" style="color:#5eead4;border-color:rgba(45,212,191,.35)">+ IA & Multi-Tenant</span>
-                </div>
-                <div class="hero-kpis">
-                  <div class="hkpi"><div class="top"><span style="color:#38bdf8;font-size:.75rem">$</span><span class="badge">+5.2%</span></div><b>14,8M F</b><small>Budget engagé</small><span>vs période préc.</span></div>
-                  <div class="hkpi"><div class="top"><span style="color:#38bdf8;font-size:.75rem">◎</span><span class="badge">+12.8%</span></div><b>602.7K</b><small>Portée & clics</small><span>Multi-canaux</span></div>
-                  <div class="hkpi"><div class="top"><span style="color:#38bdf8;font-size:.75rem">↗</span><span class="badge">24/30</span></div><b>24</b><small>Campagnes actives</small><span>Sources suivies</span></div>
-                  <div class="hkpi"><div class="top"><span style="color:#5eead4;font-size:.75rem">✦</span><span class="badge" style="background:rgba(45,212,191,.16);color:#5eead4">IA active</span></div><b>9.8%</b><small>Taux conversion</small><span>Leads → Clients</span></div>
-                </div>
-                <div class="hero-mini-table">
-                  <div class="hero-mini-row hero-mini-head"><span>CAMPAGNE / CANAL</span><span>PÉRIODE</span><span>BUDGET CONSOMMÉ</span><span>SCORE</span></div>
-                  <div class="hero-mini-row"><span><b>Prospection B2B · LinkedIn</b><br><span style="color:#7c97b0">Retargeting · B2B</span></span><span>Déc 2026</span><div><span style="font-size:.56rem">42% consommé</span><div class="mini-bar"><i style="width:42%"></i></div></div><span class="health-pill">84</span></div>
-                  <div class="hero-mini-row"><span><b>Offre Directe · Meta + WhatsApp</b><br><span style="color:#7c97b0">Acquisition · B2C</span></span><span>Déc 2026</span><div><span style="font-size:.56rem">68% consommé</span><div class="mini-bar"><i style="width:68%"></i></div></div><span class="health-pill">91</span></div>
-                  <div class="hero-mini-row"><span><b>Recherche Locale · Google Search</b><br><span style="color:#7c97b0">Performance · SEO/Ads</span></span><span>Déc 2026</span><div><span style="font-size:.56rem">54% consommé</span><div class="mini-bar"><i style="width:54%"></i></div></div><span class="health-pill">88</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="alt" id="probleme">
+<div class="wrap">
+<span class="eye">Le problème</span>
+<h2>Beaucoup de PME ne savent pas ce que leur promotion leur rapporte.</h2>
+<p class="lead">Publier ou faire de la publicité sans système de capture et de suivi crée de la visibilité, mais les prospects se perdent.</p>
+<div class="g">
+<div class="card"><h3>Une seule source de clients</h3><p>Dépendre d’un seul réseau ou du bouche-à-oreille rend l’activité fragile.</p></div>
+<div class="card"><h3>Des contacts dispersés</h3><p>Les demandes arrivent par WhatsApp, appels et réseaux, sans fiche ni historique commun.</p></div>
+<div class="card"><h3>Des relances tardives</h3><p>Sans qualification rapide, des prospects intéressés ne sont jamais rappelés.</p></div>
+<div class="card"><h3>Un retour non mesuré</h3><p>Sans lien entre la source, la dépense et le client signé, on ne sait pas où investir.</p></div>
+</div>
+</div>
+</section>
 
-      <div class="hero-strip reveal">
-        <div class="strip-item"><b>Multi-entreprises</b><span>Espaces isolés et sécurisés par client</span></div>
-        <div class="strip-item"><b>Multi-secteurs</b><span>Parcours adaptés B2B, B2C, services & agro</span></div>
-        <div class="strip-item"><b>Multi-sources</b><span>SEO, Ads, Social, WhatsApp, Email, Réseau</span></div>
-        <div class="strip-item"><b>Assistance IA utile</b><span>Qualification, alertes, relances & synthèses</span></div>
-      </div>
-    </div>
-  </section>
+<section id="solution">
+<div class="wrap">
+<span class="eye">La solution</span>
+<h2>Le service d’abord, l’outil ensuite.</h2>
+<p class="lead">Nous validons le besoin avec de vraies entreprises, avec des outils existants, avant de développer quoi que ce soit.</p>
+<div class="g">
+<div class="card"><h3>Maintenant : le pack promotion</h3><ul><li>Pages et formulaires de capture</li><li>Liens WhatsApp avec code de source</li><li>Réseaux sociaux et publicités</li><li>Suivi des prospects et rapport mensuel</li></ul></div>
+<div class="card"><h3>Ensuite : l’outil</h3><ul><li>Espaces clients isolés</li><li>Capture avec source d’origine</li><li>Pipeline de qualification</li><li>Tableau de bord du coût par prospect</li></ul></div>
+<div class="card"><h3>Notre différence</h3><ul><li>Un service humain et un outil, pas un logiciel seul</li><li>WhatsApp d’abord, pensé pour le terrain</li><li>Des petites entreprises camerounaises</li></ul></div>
+</div>
+<h3 style="margin-top:34px">Le parcours d’un prospect</h3>
+<ol class="steps">
+<li><b>Diagnostic</b><span>Offre, cibles et canaux existants.</span></li>
+<li><b>Capture</b><span>Chaque contact garde sa source d’origine.</span></li>
+<li><b>Qualification</b><span>Besoin, budget et délai identifiés.</span></li>
+<li><b>Conversion</b><span>Devis, relances et signature.</span></li>
+<li><b>Mesure</b><span>Coût par prospect et par client.</span></li>
+</ol>
+</div>
+</section>
 
-  <!-- CONSTATS -->
-  <section class="section" id="vision">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Problématique centrale</span>
-        <h2>Pourquoi tant d'actions digitales <span class="gradient">n'apportent pas assez de clients ?</span></h2>
-        <p>Publier du contenu ou lancer des publicités de façon isolée crée de la visibilité, mais sans système de capture, de qualification et de suivi commercial, les opportunités se perdent.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card problem-card reveal"><div class="icon-box">⌕</div><h3>Dépendance mono-canal</h3><p>Compter sur une seule source (un réseau social ou le bouche-à-oreille) rend l'acquisition instable et vulnérable.</p></div>
-        <div class="card problem-card reveal"><div class="icon-box">⇄</div><h3>Contacts dispersés</h3><p>Les demandes arrivent via WhatsApp, formulaires, commentaires ou appels sans fiche centralisée ni historique partagé.</p></div>
-        <div class="card problem-card reveal"><div class="icon-box">◷</div><h3>Relances tardives ou absentes</h3><p>Sans qualification rapide ni suivi structuré, des prospects intéressés ne sont pas relancés au bon moment.</p></div>
-        <div class="card problem-card reveal"><div class="icon-box">▥</div><h3>ROI difficile à prouver</h3><p>Sans lien entre la source d'acquisition, le budget engagé et la conversion finale, l'arbitrage budgétaire reste flou.</p></div>
-        <div class="card problem-card reveal"><div class="icon-box">⚙</div><h3>Surcharge opérationnelle</h3><p>Gérer plusieurs entreprises ou plusieurs canaux à la main ralentit l'exécution et multiplie les erreurs.</p></div>
-        <div class="card problem-card reveal"><div class="icon-box">↗</div><h3>Absence de standardisation</h3><p>Chaque secteur exige des règles de qualification et un pipeline adaptés à son cycle de vente réel.</p></div>
-      </div>
-    </div>
-  </section>
+<section class="alt" id="apercu">
+<div class="wrap">
+<span class="eye">Aperçu de l’outil</span>
+<h2>Ce que verra une entreprise cliente.</h2>
+<p class="note">Données fictives · maquette non connectée · rien n’est sauvegardé</p>
+<div class="tools" style="margin-top:18px">
+<select id="tenant" aria-label="Entreprise cliente"><option value="all">Toutes les entreprises</option><option value="A">Entreprise A · Commerce</option><option value="B">Entreprise B · Services B2B</option><option value="C">Entreprise C · Agro</option></select>
+<input id="q" type="search" placeholder="Rechercher un canal, une campagne, un prospect" aria-label="Rechercher" style="flex:1;min-width:220px">
+<button class="sm" id="csv" type="button">Exporter en CSV</button>
+</div>
+<div class="kp" id="kp"></div>
+<h3>Campagnes</h3>
+<div class="ts"><table><thead><tr><th>État</th><th>Campagne</th><th>Canal</th><th>Budget consommé</th><th>Prospects</th><th>Clients</th><th>Coût par prospect</th></tr></thead><tbody id="cb"></tbody></table></div>
+<h3>Prospects suivis</h3>
+<div class="ts"><table><thead><tr><th>Prospect</th><th>Entreprise</th><th>Source</th><th>Étape</th><th></th></tr></thead><tbody id="lb"></tbody></table></div>
 
-  <!-- SYSTEME OMNICANAL -->
-  <section class="section solution-band" id="solutions">
-    <div class="container">
-      <div class="solution-grid">
-        <div class="reveal">
-          <span class="eyebrow">Architecture du système</span>
-          <h2>Un moteur omnicanal conçu pour transformer l'attention en clients.</h2>
-          <p class="muted">Le système relie l'acquisition multi-sources, la capture trackée, la qualification commerciale et le pilotage ROI dans un cadre reproductible pour chaque entreprise partenaire.</p>
-          <a class="btn btn-blue" href="#secteurs">Voir l'adaptation multi-secteurs →</a>
-        </div>
-        <div class="solution-points reveal">
-          <div class="solution-point"><b>01 · Cadrage entreprise & offre</b><span>Définition des cibles, propositions de valeur, zones et critères de qualification.</span></div>
-          <div class="solution-point"><b>02 · Acquisition multi-sources</b><span>Activation coordonnée des canaux organiques, payants, sociaux et directs.</span></div>
-          <div class="solution-point"><b>03 · Capture & attribution</b><span>Pages dédiées, paramètres UTM et identification de la source exacte de chaque lead.</span></div>
-          <div class="solution-point"><b>04 · Qualification & aiguillage</b><span>Tri des prospects selon le besoin et affectation au bon responsable/commercial.</span></div>
-          <div class="solution-point"><b>05 · Suivi & conversion</b><span>Pipeline commercial, suivi des devis/commandes et alertes de réactivité (SLA).</span></div>
-          <div class="solution-point"><b>06 · Mesure & optimisation</b><span>Calcul des coûts, taux de conversion par source et amélioration continue.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<h3>Aide à la qualification</h3>
+<p class="lead" style="margin-bottom:0">Simulation par règles simples, <b>non connectée à une IA</b>. L’IA est prévue en phase 3, avec validation humaine avant tout envoi.</p>
+<div class="tools" style="margin-top:14px">
+<button class="sm" data-s="lead" type="button">Qualifier un prospect</button>
+<button class="sm" data-s="camp" type="button">Analyser une campagne</button>
+<button class="sm" data-s="rel" type="button">Préparer une relance</button>
+<input id="free" placeholder="Ou saisissez une situation" aria-label="Situation" style="flex:1;min-width:220px">
+<button class="sm" id="go" type="button">Analyser</button>
+</div>
+<div class="sim"><div class="box"><small>Situation</small><p id="si"></p></div><div class="box"><small>Suggestions (à valider par un humain)</small><ul id="so"></ul></div></div>
+</div>
+</section>
 
-  <!-- SOURCES D'ACQUISITION -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Sources d'acquisition</span>
-        <h2>Diversifier les points d'entrée <span class="gradient">pour sécuriser le flux de prospects.</span></h2>
-        <p>Chaque source répond à un moment du parcours client : découverte, recherche active, échange direct ou recommandation.</p>
-      </div>
-      <div class="channel-grid">
-        <div class="channel reveal"><span class="symbol">🌐</span><b>Sites & Landing pages</b><small>Pages dédiées par offre avec capture structurée.</small></div>
-        <div class="channel reveal"><span class="symbol">⌕</span><b>SEO & Recherche locale</b><small>Référencement naturel & fiches locales.</small></div>
-        <div class="channel reveal"><span class="symbol">◈</span><b>Publicité payante (Ads)</b><small>Meta, Google, LinkedIn, TikTok, Microsoft Ads.</small></div>
-        <div class="channel reveal"><span class="symbol">◎</span><b>Réseaux sociaux</b><small>Contenus réguliers, communautés & social selling.</small></div>
-        <div class="channel reveal"><span class="symbol">▤</span><b>Marketplaces & Annuaires</b><small>Visibilité sur plateformes à forte intention.</small></div>
-        <div class="channel reveal"><span class="symbol">✉</span><b>Emailing & Relances</b><small>Nurturing, offres ciblées et réactivation.</small></div>
-        <div class="channel reveal"><span class="symbol">☏</span><b>WhatsApp Business</b><small>Échanges rapides, catalogues & qualification.</small></div>
-        <div class="channel reveal"><span class="symbol">⇄</span><b>Partenariats & Prospection</b><small>Apporteurs d'affaires et prospection ciblée.</small></div>
-      </div>
-    </div>
-  </section>
+<section id="phasage">
+<div class="wrap">
+<span class="eye">Phasage</span>
+<h2>Quatre phases, une décision à la fin de la première.</h2>
+<div class="ts"><table><thead><tr><th>Phase</th><th>Contenu</th><th>Moyens</th></tr></thead><tbody>
+<tr><td><b>0. Pilote manuel</b><small>8 semaines</small></td><td>3 à 5 entreprises : capture, suivi des prospects, rapport mensuel</td><td>Outils existants</td></tr>
+<tr><td><b>1. MVP</b></td><td>Espaces clients, capture, pipeline, tableau de bord, export</td><td>Application développée</td></tr>
+<tr><td><b>2. Pilotage</b></td><td>Campagnes, budgets, coût par prospect, alertes</td><td>Application</td></tr>
+<tr><td><b>3. IA et intégrations</b></td><td>Aide à la qualification, relances suggérées, connecteurs</td><td>Application et API tierces</td></tr>
+</tbody></table></div>
+<div class="g">
+<div class="card"><h3>Dans le MVP</h3><ul><li>Espaces clients isolés et rôles</li><li>Capture avec source d’origine</li><li>Fiche prospect et pipeline</li><li>Tableau de bord et export</li></ul></div>
+<div class="card"><h3>Hors MVP</h3><ul><li>Intelligence artificielle</li><li>Publicités automatisées</li><li>Bibliothèque de médias et validations créatives</li><li>Générateur de rapports</li></ul></div>
+<div class="card"><h3>Décider de développer l’outil si</h3><ul><li>2 entreprises sur 3 continuent à payer</li><li>Chacune reçoit le volume de prospects qualifiés fixé au départ</li><li>Le temps de gestion manuelle justifie l’automatisation</li></ul></div>
+</div>
+</div>
+</section>
 
-  <!-- MULTI-SECTEURS -->
-  <section class="section" id="secteurs" style="padding-top:15px">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Adaptabilité multi-secteurs</span>
-        <h2>Un même cœur de système, <span class="gradient">paramétré pour chaque secteur.</span></h2>
-        <p>Sélectionnez un secteur pour examiner comment s'articulent les sources, les étapes de conversion et les KPI.</p>
-      </div>
-      <div class="reveal">
-        <div class="sector-tabs" role="tablist">
-          <button class="sector-btn active" data-sector="b2c">Commerce & Retail (B2C)</button>
-          <button class="sector-btn" data-sector="b2b">Services & Conseil (B2B)</button>
-          <button class="sector-btn" data-sector="sante">Santé, Formation & Immobilier</button>
-          <button class="sector-btn" data-sector="agro">Agroalimentaire & Industrie</button>
-        </div>
-        <div class="sector-panel" id="sectorPanel"></div>
-      </div>
-    </div>
-  </section>
+<section class="alt" id="modele">
+<div class="wrap">
+<span class="eye">Modèle économique</span>
+<h2>Des revenus par client, sans budget publicitaire à avancer.</h2>
+<div class="g">
+<div class="card"><h3>Mise en place</h3><p>Frais initiaux : diagnostic, pages de capture, paramétrage.</p></div>
+<div class="card"><h3>Abonnement mensuel</h3><p>Suivi, animation et rapport, selon le nombre de canaux.</p></div>
+<div class="card"><h3>Budget publicitaire</h3><p>Payé directement par le client aux plateformes.</p></div>
+<div class="card"><h3>Commission à la performance</h3><p>Option à tester, sur les clients réellement signés.</p></div>
+</div>
+<p class="lead" style="margin:22px 0 0">Les tarifs seront fixés à l’issue du pilote. Cette activité n’est pas intégrée aux prévisions financières du dossier de candidature.</p>
+</div>
+</section>
 
-  <!-- ASSISTANCE INTELLIGENTE (IA) -->
-  <section class="section ai-section" id="ia-assistance">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Assistance intelligente (IA)</span>
-        <h2>Ce que l'IA apporte concrètement <span class="gradient">à l'acquisition et au pilotage.</span></h2>
-        <p>Dans le cahier des charges, l'assistance intelligente agit comme un copilote opérationnel : elle aide à trier les prospects, détecter les dérives de campagne, préparer les relances et synthétiser les résultats.</p>
-      </div>
+<section id="risques">
+<div class="wrap">
+<span class="eye">Risques et sécurité</span>
+<h2>Les risques identifiés et nos réponses.</h2>
+<div class="ts"><table><thead><tr><th>Risque</th><th>Mesure</th></tr></thead><tbody>
+<tr><td>Périmètre trop large</td><td>MVP limité à quatre briques</td></tr>
+<tr><td>Dépendance aux plateformes (WhatsApp, régies)</td><td>Canaux multiples ; pilote avec outils existants</td></tr>
+<tr><td>Coûts d’API et de publicité</td><td>Budgets plafonnés et facturés au client</td></tr>
+<tr><td>Mélange ou fuite de données</td><td>Isolation par entreprise, rôles, journal des accès</td></tr>
+<tr><td>Promesse de résultats</td><td>Engagement sur le suivi et la mesure, pas sur les ventes</td></tr>
+</tbody></table></div>
+<p class="lead" style="margin:0">Principes : consentement du prospect enregistré, accès limité aux données personnelles, suppression sur demande, IA qui propose et humain qui décide.</p>
+</div>
+</section>
 
-      <div class="ai-grid reveal">
-        <div class="ai-card">
-          <span class="tag-ia">Qualification & Tri</span>
-          <h3>Priorisation des prospects entrants</h3>
-          <p>Classe les demandes selon le besoin exprimé, la zone, l'urgence et la probabilité de conversion afin de traiter d'abord les opportunités à fort potentiel.</p>
-        </div>
-        <div class="ai-card">
-          <span class="tag-ia">Pilotage & Alertes</span>
-          <h3>Détection d'écarts sur les canaux</h3>
-          <p>Repère rapidement une hausse du coût par lead, une baisse de conversion sur une source ou un retard de prise en charge, et suggère des pistes d'ajustement.</p>
-        </div>
-        <div class="ai-card">
-          <span class="tag-ia">Conversion & Relance</span>
-          <h3>Aide à la réponse & séquences</h3>
-          <p>Propose des brouillons de réponse adaptés au secteur de l'entreprise cliente, des trames de relance et des arguments selon les objections fréquentes.</p>
-        </div>
-        <div class="ai-card">
-          <span class="tag-ia">Adaptation Sectorielle</span>
-          <h3>Personnalisation par métier</h3>
-          <p>Adapte le vocabulaire, les critères de qualification et les messages selon qu'il s'agit de vente B2C rapide, B2B sur devis ou recrutement de distributeurs.</p>
-        </div>
-        <div class="ai-card">
-          <span class="tag-ia">Synthèse & Reporting</span>
-          <h3>Lecture rapide pour les dirigeants</h3>
-          <p>Transforme les données brutes (leads, budgets, conversions) en synthèses claires et compréhensibles pour faciliter les décisions.</p>
-        </div>
-        <div class="ai-card">
-          <span class="tag-ia">Gouvernance & Fiabilité</span>
-          <h3>Validation humaine & données isolées</h3>
-          <p>L'IA assiste et recommande, mais la validation finale reste humaine ; les données d'une entreprise ne sont jamais partagées avec d'autres clients.</p>
-        </div>
-      </div>
-
-      <!-- SIMULATEUR INTERACTIF + ANALYSE LIBRE -->
-      <div class="ai-playground reveal">
-        <span class="eyebrow">Démonstration fonctionnelle de l'assistance IA</span>
-        <h3 style="margin-top:10px;font-size:1.4rem">Testez un scénario ou saisissez une demande / situation réelle</h3>
-        <div class="ai-scenarios" role="tablist">
-          <button type="button" class="ai-sc-btn active" data-ai="lead">1. Qualification d'un prospect</button>
-          <button type="button" class="ai-sc-btn" data-ai="campaign">2. Optimisation d'une campagne</button>
-          <button type="button" class="ai-sc-btn" data-ai="followup">3. Relance commerciale</button>
-          <button type="button" class="ai-sc-btn" data-ai="exec">4. Synthèse dirigeant</button>
-        </div>
-
-        <div class="ai-output-box" id="aiOutputBox"></div>
-
-        <div class="ai-custom-bar">
-          <input type="text" class="ai-custom-input" id="aiCustomInput" placeholder="Ex : Prospect demande un devis urgent pour 3 sites à Yaoundé, ou budget pub qui coûte cher...">
-          <button type="button" class="btn btn-primary btn-small" id="aiAnalyzeBtn">Analyser avec l'assistant IA ✦</button>
-        </div>
-
-        <div class="ai-guardrail">
-          <strong>Principe du cahier des charges :</strong> L'assistance IA s'appuie sur les données propres à l'entreprise cliente (sources, statuts, historique, objectifs) avec traçabilité et contrôle humain avant envoi ou arbitrage budgétaire.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODE -->
-  <section class="section" id="methode">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Méthode de mise en œuvre</span>
-        <h2>Cinq étapes structurées pour passer de l'intention aux résultats.</h2>
-        <p>Chaque mission suit un déroulé clair qui relie la stratégie marketing à la réalité commerciale de l'entreprise.</p>
-      </div>
-      <div class="process">
-        <div class="process-step reveal"><h3>Diagnostic</h3><p>Analyse de l'entreprise, de l'offre, des canaux existants et du potentiel marché.</p></div>
-        <div class="process-step reveal"><h3>Stratégie</h3><p>Choix des sources, messages, parcours de capture, budgets et objectifs.</p></div>
-        <div class="process-step reveal"><h3>Déploiement</h3><p>Mise en place des supports, tracking des sources, campagnes et CRM.</p></div>
-        <div class="process-step reveal"><h3>Conversion</h3><p>Qualification des contacts entrants, suivi commercial et relances ciblées.</p></div>
-        <div class="process-step reveal"><h3>Optimisation</h3><p>Lecture des KPI, arbitrage des canaux et amélioration continue.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPLICATION METIER COMPLETE -->
-  <section class="section showcase" id="plateforme">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Application métier & pilotage</span>
-        <h2>Un espace de travail complet pour <span class="gradient">piloter campagnes, budgets et leads.</span></h2>
-        <p>Changez d'entreprise cliente, filtrez ou créez une campagne, mettez en pause, faites avancer un prospect dans le pipeline sur <b>Audience & Leads</b>, exportez en CSV et explorez <b>AI Insights</b>.</p>
-      </div>
-
-      <div class="workspace-shell reveal">
-        <div class="ws-topbar">
-          <div class="ws-brand-bar">
-            <span class="ws-brand-badge">DS · MediaSwitch</span>
-            <span style="font-size:.76rem;color:#93adc5">Console de pilotage omnicanal</span>
-          </div>
-          <input type="search" class="ws-search" id="wsSearchInput" placeholder="Rechercher une campagne, un lead, un canal ou un tag...">
-          <div class="ws-right-tools">
-            <select class="ws-tenant-select" id="tenantSelect" aria-label="Choisir l'entreprise cliente">
-              <option value="all">Toutes les entreprises (Vue DS)</option>
-              <option value="Entreprise A · B2C">Entreprise A · Commerce & Distribution</option>
-              <option value="Entreprise B · B2B">Entreprise B · Services & Conseil B2B</option>
-              <option value="Entreprise C · Agro">Entreprise C · Agroalimentaire</option>
-            </select>
-            <div class="ws-user-chip">
-              <span class="ws-avatar">DS</span>
-              <span><b>Pilote DS</b> · Multi-Tenant</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ws-body">
-          <aside class="ws-sidebar" aria-label="Menu de l'application">
-            <div class="ws-nav-label">Navigation</div>
-            <button type="button" class="ws-nav-btn" data-module="dashboard"><span>▦ Dashboard</span></button>
-            <button type="button" class="ws-nav-btn active" data-module="campaigns"><span>↗ Campaigns</span><span class="ws-nav-tag" id="sideCampCount">6</span></button>
-            <button type="button" class="ws-nav-btn" data-module="analytics"><span>▤ Analytics</span></button>
-            <button type="button" class="ws-nav-btn" data-module="journey"><span>⇄ Customer Journey</span></button>
-            <button type="button" class="ws-nav-btn" data-module="reports"><span>◷ Reports</span></button>
-            <button type="button" class="ws-nav-btn" data-module="builder"><span>✎ Report Builder</span></button>
-            <button type="button" class="ws-nav-btn" data-module="insights"><span>✦ AI Insights</span><span class="ws-nav-tag">IA</span></button>
-
-            <div class="ws-nav-label">Acquisition & Audience</div>
-            <button type="button" class="ws-nav-btn" data-module="audience"><span>◉ Audience & Leads</span><span class="ws-nav-tag" id="sideLeadCount">4</span></button>
-            <button type="button" class="ws-nav-btn" data-module="budget"><span>$ Budget Management</span></button>
-            <button type="button" class="ws-nav-btn" data-module="assets"><span>▣ Asset Library (DAM)</span></button>
-            <button type="button" class="ws-nav-btn" data-module="approvals"><span>✓ Creative Approvals</span></button>
-            <button type="button" class="ws-nav-btn" data-module="integrations"><span>⇄ Platform Integration</span></button>
-
-            <div class="ws-nav-label">Gouvernance</div>
-            <button type="button" class="ws-nav-btn" data-module="team"><span>♙ Team & Roles</span></button>
-            <button type="button" class="ws-nav-btn" data-module="brand"><span>◈ Brand Guidelines</span></button>
-            <button type="button" class="ws-nav-btn" data-module="settings"><span>⚙ Settings & Isolation</span></button>
-          </aside>
-
-          <div class="ws-main" id="wsMainContent"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GESTION MULTI-ENTREPRISES & GOUVERNANCE -->
-  <section class="section">
-    <div class="container">
-      <div class="grid-2">
-        <div class="reveal">
-          <span class="eyebrow">Multi-entreprises & sécurité</span>
-          <h2>Un environnement partagé, des données strictement isolées.</h2>
-          <p class="muted">Chaque entreprise cliente dispose de son périmètre propre (contacts, campagnes, budgets, rapports et utilisateurs), tandis que l'équipe DIGITAL SWITCH CMR supervise les missions selon les droits définis.</p>
-          <div class="benefit-list">
-            <div class="benefit"><span class="check">✓</span><p><b>Cloisonnement par organisation (Tenant)</b>Aucune fuite ou mélange de données entre deux entreprises clientes, même sur un secteur identique.</p></div>
-            <div class="benefit"><span class="check">✓</span><p><b>Suivi de bout en bout des prospects</b>Chaque lead conserve sa source d'origine, sa qualification et son statut jusqu'à la vente.</p></div>
-            <div class="benefit"><span class="check">✓</span><p><b>Contrôle des budgets et performances</b>Visualisation du budget consommé, du coût par contact et de l'efficacité par canal.</p></div>
-            <div class="benefit"><span class="check">✓</span><p><b>Transparence et reporting</b>Tableaux de bord et exports accessibles aux dirigeants pour décider avec des chiffres fiables.</p></div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <span class="eyebrow">Exemple de cloisonnement</span>
-          <h3 style="margin-top:12px">Trois profils d'entreprises dans le même système</h3>
-          <div style="display:grid;gap:10px;margin-top:20px">
-            <div style="padding:15px;background:#0b1e32;border:1px solid var(--line);border-radius:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center"><b>Entreprise A · Commerce & Distribution</b><span class="pill">Espace A</span></div>
-              <small class="muted">Canaux : Meta Ads, WhatsApp, SEO local · Focus : commandes & réachat</small>
-            </div>
-            <div style="padding:15px;background:#0b1e32;border:1px solid var(--line);border-radius:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center"><b>Entreprise B · Services & Conseil B2B</b><span class="pill">Espace B</span></div>
-              <small class="muted">Canaux : LinkedIn, Google Search, Email · Focus : leads qualifiés & devis</small>
-            </div>
-            <div style="padding:15px;background:#0b1e32;border:1px solid var(--line);border-radius:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center"><b>Entreprise C · Agroalimentaire</b><span class="pill">Espace C</span></div>
-              <small class="muted">Canaux : Catalogues, prospection, partenaires · Focus : distributeurs & volumes</small>
-            </div>
-          </div>
-          <p class="muted" style="font-size:.78rem;margin-top:16px">Illustration du modèle multi-entreprises. Les données et organisations affichées sont des exemples de démonstration.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARCHITECTURE FONCTIONNELLE & FEUILLE DE ROUTE -->
-  <section class="section" id="fonctionnement">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Cahier des charges · Architecture</span>
-        <h2>Les briques fonctionnelles et le déploiement par étapes.</h2>
-        <p>Le système est conçu pour être déployé progressivement : d'abord les fondations opérationnelles (MVP), puis le pilotage fin des campagnes, l'assistance IA et l'automatisation des canaux.</p>
-      </div>
-
-      <div class="architecture">
-        <div class="card reveal">
-          <div class="icon-box">◉</div>
-          <h3>CRM, Leads & Qualification</h3>
-          <ul>
-            <li>Centralisation des contacts entrants depuis plusieurs sources</li>
-            <li>Tagging automatique (entreprise, canal, campagne, offre)</li>
-            <li>Étapes de qualification, relances et historique des échanges</li>
-            <li>Suivi de la transformation de prospect à client payant</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon-box">↗</div>
-          <h3>Campagnes, Budgets & Canaux</h3>
-          <ul>
-            <li>Gestion des campagnes multi-plateformes et plages de dates</li>
-            <li>Suivi du budget engagé vs budget total avec taux de consommation</li>
-            <li>Bibliothèque de créas/supports et validations client</li>
-            <li>Connecteurs progressifs (formulaires, WhatsApp, Ads, exports)</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon-box">✦</div>
-          <h3>Assistance IA & Aide à la Décision</h3>
-          <ul>
-            <li>Priorisation des leads selon l'intention et le profil sectoriel</li>
-            <li>Alertes d'écart sur les coûts ou délais de traitement</li>
-            <li>Suggestions de réponses, relances et synthèses de performance</li>
-            <li>Contrôle humain et séparation stricte des données clients</li>
-          </ul>
-        </div>
-        <div class="card reveal">
-          <div class="icon-box">🔐</div>
-          <h3>Multi-Tenant, Rôles & Sécurité</h3>
-          <ul>
-            <li>Séparation stricte des données par entreprise cliente</li>
-            <li>Contrôle d'accès selon les rôles et responsabilités</li>
-            <li>Traçabilité des actions et sauvegarde des informations</li>
-          </ul>
-          <div class="roles">
-            <span class="role">Administrateur DS</span>
-            <span class="role">Chef de projet</span>
-            <span class="role">Dirigeant client</span>
-            <span class="role">Commercial client</span>
-            <span class="role">Lecteur / Partenaire</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- FEUILLE DE ROUTE -->
-      <div style="margin-top:52px" class="reveal">
-        <span class="eyebrow">Feuille de route réaliste</span>
-        <h3 style="font-size:1.55rem;margin-top:10px">Déploiement progressif (MVP → Évolutions)</h3>
-        <div class="roadmap-grid">
-          <div class="phase-card">
-            <span class="phase-badge">Phase 1 · MVP</span>
-            <h4>Socle Multi-Entreprises & CRM</h4>
-            <ul>
-              <li>Création des espaces clients et gestion des rôles</li>
-              <li>Capture des prospects, tagging des sources et pipeline</li>
-              <li>Tableau de bord initial et export de données</li>
-            </ul>
-          </div>
-          <div class="phase-card">
-            <span class="phase-badge">Phase 2 · Pilotage</span>
-            <h4>Campagnes, Budgets & Reporting</h4>
-            <ul>
-              <li>Suivi détaillé des campagnes, dates et budgets consommés</li>
-              <li>Indicateurs de conversion et rapports par entreprise</li>
-              <li>Alertes de suivi et standardisation des processus</li>
-            </ul>
-          </div>
-          <div class="phase-card">
-            <span class="phase-badge">Phase 3 · IA & Scalabilité</span>
-            <h4>Assistance Intelligente & Intégrations</h4>
-            <ul>
-              <li>Aide à la qualification, relances suggérées et synthèses IA</li>
-              <li>Connexions automatisées (formulaires, messageries, régies)</li>
-              <li>Scoring avancé et optimisation continue par canal</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- CONFIGURATEUR INTERACTIF -->
-      <div class="builder-box reveal" id="cahier-charges">
-        <span class="eyebrow">Préparer votre cadrage</span>
-        <h3 style="margin-top:10px;font-size:1.45rem">Sélectionnez les briques prioritaires pour votre projet</h3>
-        <p class="muted" style="font-size:.9rem">Choisissez votre secteur et les modules souhaités pour générer un résumé dans le formulaire de contact.</p>
-
-        <div style="margin-top:16px">
-          <small style="color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.08em">1. Secteur d'activité</small>
-          <div class="chip-group" data-group="secteur">
-            <span class="chip selected" data-val="Commerce & Distribution (B2C)">Commerce & Distribution</span>
-            <span class="chip" data-val="Services & Conseil (B2B)">Services & Conseil B2B</span>
-            <span class="chip" data-val="Santé / Formation / Immobilier">Santé / Formation / Immo</span>
-            <span class="chip" data-val="Agroalimentaire / Industrie">Agro / Industrie</span>
-          </div>
-
-          <small style="color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.08em">2. Modules & sources souhaités</small>
-          <div class="chip-group" data-group="modules" data-multi="true">
-            <span class="chip selected" data-val="CRM & Qualification leads">CRM & Qualification</span>
-            <span class="chip selected" data-val="Campagnes & Budgets multi-canaux">Campagnes & Budgets</span>
-            <span class="chip selected" data-val="Acquisition WhatsApp / Web / Ads">Acquisition multi-sources</span>
-            <span class="chip selected" data-val="Assistance IA (qualification, relances, synthèses)">Assistance IA</span>
-            <span class="chip" data-val="Reporting & ROI par entreprise">Reporting & ROI</span>
-            <span class="chip" data-val="Espace multi-entreprises & rôles">Multi-entreprises & Rôles</span>
-          </div>
-        </div>
-
-        <div class="builder-footer">
-          <span class="muted" style="font-size:.84rem" id="builderSummary">Sélection : Commerce & Distribution · 4 modules</span>
-          <button type="button" class="btn btn-blue btn-small" id="applyBuilderBtn">Envoyer vers le formulaire ↓</button>
-        </div>
-      </div>
-
-      <div class="pricing-note reveal">
-        <strong>Note de cadrage :</strong> Le périmètre exact, les briques d'assistance IA, les intégrations et le budget sont définis selon la maturité digitale de l'entreprise, les canaux activés et les objectifs commerciaux visés.
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta">
-    <div class="container">
-      <div class="cta-inner reveal">
-        <div>
-          <span class="eyebrow">Passer à l'action</span>
-          <h2>Construisons un système d'acquisition fiable et mesurable.</h2>
-        </div>
-        <a class="btn btn-blue" href="#contact">Discuter du cahier des charges →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Contact & Partenariat</span>
-        <h2>Parlons de votre projet.</h2>
-        <p>Partagez vos besoins, votre secteur et les sources d'acquisition que vous souhaitez structurer.</p>
-      </div>
-
-      <div class="contact-grid reveal">
-        <div class="contact-info">
-          <div class="contact-line"><small>LOCALISATION</small><b>Cameroun · Accompagnement local & à distance</b></div>
-          <div class="contact-line"><small>EMAIL</small><b>contact@digitalswitchcmr.com</b></div>
-          <div class="contact-line"><small>DISPONIBILITÉ</small><b>Lundi – Vendredi · 08h30 à 18h00</b></div>
-          <div class="contact-line"><small>APPROCHE</small><b>Diagnostic · Architecture · Déploiement progressif</b></div>
-        </div>
-
-        <form class="card form" id="contactForm" novalidate>
-          <div class="field">
-            <label for="fullName">Nom & Prénom *</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Ex : Jean-Marc Mbarga" required>
-          </div>
-          <div class="field">
-            <label for="company">Entreprise / Organisation *</label>
-            <input type="text" id="company" name="company" placeholder="Nom de votre entreprise" required>
-          </div>
-          <div class="field">
-            <label for="email">Email professionnel *</label>
-            <input type="email" id="email" name="email" placeholder="nom@entreprise.com" required>
-          </div>
-          <div class="field">
-            <label for="phone">Téléphone / WhatsApp</label>
-            <input type="tel" id="phone" name="phone" placeholder="+237 6XX XX XX XX">
-          </div>
-          <div class="field full">
-            <label for="needType">Type de demande</label>
-            <select id="needType" name="needType">
-              <option value="Système marketing digital omnicanal & apport de clients">Système marketing digital omnicanal & apport de clients</option>
-              <option value="Plateforme multi-entreprises, CRM & assistance IA">Plateforme multi-entreprises, CRM & assistance IA</option>
-              <option value="Pilotage de campagnes & acquisition multi-sources">Pilotage de campagnes & acquisition multi-sources</option>
-              <option value="Partenariat / Présentation de projet">Partenariat / Présentation de projet</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label for="message">Détails du projet / Cahier des charges *</label>
-            <textarea id="message" name="message" placeholder="Décrivez votre activité, vos objectifs et vos besoins..." required></textarea>
-          </div>
-          <div class="form-note">Vos informations sont utilisées uniquement pour étudier votre demande.</div>
-          <div class="form-status" id="formStatus" role="alert"></div>
-          <div class="field full">
-            <button type="submit" class="btn btn-blue" style="width:100%">Envoyer ma demande →</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
+<section class="alt" id="contact">
+<div class="wrap">
+<span class="eye">Contact</span>
+<h2>Proposer un pilote à votre entreprise.</h2>
+<p class="lead">Décrivez votre activité et vos canaux actuels. Votre message s’ouvre dans WhatsApp, prêt à être envoyé.</p>
+<div class="g" style="grid-template-columns:1.4fr 1fr">
+<form id="f" novalidate>
+<label>Nom *<input name="n" required></label>
+<label>Entreprise *<input name="e" required></label>
+<label class="f">WhatsApp ou email *<input name="c" required></label>
+<label class="f">Votre besoin *<textarea name="m" required></textarea></label>
+<div class="st" id="st" role="alert"></div>
+<div class="f"><button class="btn b1" type="submit" style="width:100%">Envoyer via WhatsApp</button></div>
+</form>
+<div class="info">
+<div><small>Localisation</small><b>Douala, Cameroun</b></div>
+<div><small>WhatsApp</small><b id="wa"></b></div>
+<div><small>Email</small><a id="mail"></a></div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
-<!-- MODALE CREATION CAMPAGNE -->
-<div class="modal-backdrop" id="createCampaignModal" aria-hidden="true">
-  <div class="modal-card">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0;font-size:1.15rem">+ Nouvelle campagne d'acquisition</h3>
-      <button type="button" class="row-action-btn" id="closeModalBtn">✕</button>
-    </div>
-    <form id="newCampaignForm">
-      <div class="modal-grid">
-        <div class="mfield full">
-          <label for="campNameInput">Nom de la campagne *</label>
-          <input type="text" id="campNameInput" placeholder="Ex : Campagne Leads WhatsApp Douala" required>
-        </div>
-        <div class="mfield">
-          <label for="campTenantInput">Entreprise cliente</label>
-          <select id="campTenantInput">
-            <option value="Entreprise A · B2C">Entreprise A · B2C</option>
-            <option value="Entreprise B · B2B">Entreprise B · B2B</option>
-            <option value="Entreprise C · Agro">Entreprise C · Agro</option>
-          </select>
-        </div>
-        <div class="mfield">
-          <label for="campPlatformInput">Source / Canal</label>
-          <select id="campPlatformInput">
-            <option value="Meta Ads">Meta Ads</option>
-            <option value="Google Ads">Google Ads</option>
-            <option value="LinkedIn">LinkedIn</option>
-            <option value="WhatsApp Business">WhatsApp Business</option>
-            <option value="SEO & Web">SEO & Web</option>
-          </select>
-        </div>
-        <div class="mfield">
-          <label for="campBudgetTotalInput">Budget total (FCFA)</label>
-          <input type="number" id="campBudgetTotalInput" value="500000" min="10000" step="5000">
-        </div>
-        <div class="mfield">
-          <label for="campBudgetSpentInput">Déjà consommé (FCFA)</label>
-          <input type="number" id="campBudgetSpentInput" value="175000" min="0" step="5000">
-        </div>
-        <div class="mfield">
-          <label for="campLeadsInput">Leads générés</label>
-          <input type="number" id="campLeadsInput" value="42" min="0">
-        </div>
-        <div class="mfield">
-          <label for="campConvInput">Conversions (Clients)</label>
-          <input type="number" id="campConvInput" value="6" min="0">
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:10px">
-        <button type="button" class="btn btn-ghost btn-small" id="cancelModalBtn">Annuler</button>
-        <button type="submit" class="btn btn-primary btn-small">Ajouter la campagne</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <a class="brand" href="#accueil">
-          <span class="brand-mark">DS</span>
-          <span>DIGITAL SWITCH CMR<small>STRATÉGIE · DIGITAL · CROISSANCE</small></span>
-        </a>
-        <p>Système marketing digital omnicanal multi-entreprises conçu pour apporter et qualifier des clients depuis plusieurs sources.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#vision">Constats</a>
-        <a href="#solutions">Système</a>
-        <a href="#secteurs">Multi-secteurs</a>
-        <a href="#ia-assistance">Assistance IA</a>
-        <a href="#plateforme">Application</a>
-        <a href="#fonctionnement">Architecture</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-    <div class="copyright">
-      <span>© <span id="year"></span> DIGITAL SWITCH CMR. Tous droits réservés.</span>
-      <span>Pilotage omnicanal · Multi-sources · Multi-entreprises · IA utile.</span>
-    </div>
-  </div>
-</footer>
-
-<button class="backtop" id="backTop" aria-label="Retour en haut">↑</button>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> DIGITAL SWITCH CM</span><span>Cahier des charges v0.2 · en étude · données de l’aperçu fictives</span></div></footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('year').textContent = new Date().getFullYear();
+/* À renseigner : numéro WhatsApp (sans +), email, lien GitHub du cahier des charges. */
+const CFG={wa:'237696492029',mail:'contact@digitals.com',github:''};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('fr-FR').format(Math.round(n))+' FCFA';
+const T={A:'Entreprise A',B:'Entreprise B',C:'Entreprise C'};
+const ST=['Nouveau','Qualifié','Devis / RDV','Gagné'];
+const CA=[
+{n:'Promotion directe',t:'A',ch:'Meta + WhatsApp',s:285000,b:600000,p:142,c:19,on:1},
+{n:'Visibilité locale',t:'A',ch:'Recherche locale',s:180000,b:350000,p:118,c:15,on:1},
+{n:'Prospection entreprises',t:'B',ch:'LinkedIn',s:420000,b:1000000,p:84,c:11,on:1},
+{n:'Recherche par intention',t:'B',ch:'Google',s:390000,b:850000,p:67,c:9,on:0},
+{n:'Catalogue et devis',t:'C',ch:'WhatsApp',s:145000,b:450000,p:95,c:14,on:1}];
+const LE=[
+{w:'S. Ndongo',t:'B',src:'LinkedIn',st:1},{w:'A. Kamga',t:'A',src:'WhatsApp',st:2},
+{w:'M. Bella',t:'C',src:'Google',st:0},{w:'P. Essomba',t:'B',src:'Recherche locale',st:3}];
 
-  // Menu mobile
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? '✕' : '☰';
-  });
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.textContent = '☰';
-  }));
+function render(){
+ const t=$('#tenant').value,q=$('#q').value.trim().toLowerCase();
+ const cs=CA.map((c,i)=>({...c,i})).filter(c=>(t==='all'||c.t===t)&&(!q||(c.n+c.ch).toLowerCase().includes(q)));
+ const ls=LE.map((l,i)=>({...l,i})).filter(l=>(t==='all'||l.t===t)&&(!q||(l.w+l.src).toLowerCase().includes(q)));
+ const sp=cs.reduce((a,c)=>a+c.s,0),pr=cs.reduce((a,c)=>a+c.p,0),cl=cs.reduce((a,c)=>a+c.c,0);
+ $('#kp').innerHTML=[[fmt(sp),'Dépenses'],[pr,'Prospects'],[cl,'Clients'],[pr?fmt(sp/pr):'—','Coût par prospect'],[pr?(cl/pr*100).toFixed(1)+' %':'—','Prospects → clients']]
+  .map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('#cb').innerHTML=cs.length?cs.map(c=>{const p=Math.round(c.s/c.b*100);
+  return `<tr class="${c.on?'':'off'}"><td><button class="sm" data-i="${c.i}" type="button">${c.on?'Pause':'Activer'}</button></td><td><b>${esc(c.n)}</b><small>${T[c.t]}</small></td><td>${esc(c.ch)}</td><td>${fmt(c.s)}<small>${p} % de ${fmt(c.b)}</small><div class="bar"><i style="width:${p}%"></i></div></td><td>${c.p}</td><td>${c.c}</td><td>${fmt(c.s/c.p)}</td></tr>`}).join(''):'<tr><td colspan="7">Aucune campagne ne correspond.</td></tr>';
+ $('#lb').innerHTML=ls.length?ls.map(l=>`<tr><td><b>${esc(l.w)}</b></td><td>${T[l.t]}</td><td>${esc(l.src)}</td><td><span class="pill ${l.st===3?'w':''}">${ST[l.st]}</span></td><td><button class="sm" data-j="${l.i}" type="button" ${l.st===3?'disabled':''}>${l.st===3?'Client signé':'Étape suivante'}</button></td></tr>`).join(''):'<tr><td colspan="5">Aucun prospect ne correspond.</td></tr>';
+}
+$('#cb').onclick=e=>{const b=e.target.closest('[data-i]');if(b){CA[b.dataset.i].on^=1;render()}};
+$('#lb').onclick=e=>{const b=e.target.closest('[data-j]');if(b){const l=LE[b.dataset.j];if(l.st<3)l.st++;render()}};
+$('#tenant').onchange=render;$('#q').oninput=render;
 
-  // Adaptabilité multi-secteurs
-  const sectors = {
-    b2c: {
-      sources: "Meta Ads (Facebook/Instagram), WhatsApp Business, SEO local, fiches établissements et catalogues produits.",
-      pipeline: "Cycle court : Demande entrante → Réponse rapide (< 15 min) → Confirmation commande → Livraison & fidélisation.",
-      kpi: "Coût par commande, délai de réponse, volume de ventes et taux de réachat."
-    },
-    b2b: {
-      sources: "Google Search (intention d'achat), LinkedIn, pages d'atterrissage sectorielles, emailing et prospection ciblée.",
-      pipeline: "Cycle structuré : Lead entrant → Qualification besoin/budget → Échange/RDV → Devis → Signature.",
-      kpi: "Coût par prospect qualifié, taux de conversion devis → client et valeur moyenne du contrat."
-    },
-    sante: {
-      sources: "Recherche locale, contenus informatifs et rassurants, campagnes géo-ciblées et prise de contact directe.",
-      pipeline: "Cycle de confiance : Demande d'information → Qualification → Prise de rendez-vous / Visite → Suivi.",
-      kpi: "Nombre de rendez-vous planifiés, taux de présence et coût d'acquisition par dossier."
-    },
-    agro: {
-      sources: "Catalogues B2B, campagnes ciblées revendeurs/grossistes, WhatsApp catalogue et relais commerciaux.",
-      pipeline: "Cycle d'approvisionnement : Demande tarif/échantillon → Validation capacité → Accord → Commandes récurrentes.",
-      kpi: "Nouveaux points de vente/distributeurs actifs, volumes commandés et récurrence."
-    }
-  };
-  const sectorPanel = document.getElementById('sectorPanel');
-  const sectorBtns = document.querySelectorAll('.sector-btn');
-  function renderSector(key) {
-    const s = sectors[key] || sectors.b2c;
-    sectorPanel.innerHTML = `
-      <div class="sector-block"><small>1. Sources d'acquisition</small><p>${s.sources}</p></div>
-      <div class="sector-block"><small>2. Parcours & Conversion</small><p>${s.pipeline}</p></div>
-      <div class="sector-block"><small>3. Indicateurs suivis</small><p>${s.kpi}</p></div>
-    `;
-    sectorBtns.forEach(b => b.classList.toggle('active', b.dataset.sector === key));
-  }
-  sectorBtns.forEach(b => b.addEventListener('click', () => renderSector(b.dataset.sector)));
-  renderSector('b2c');
+const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+$('#csv').onclick=()=>{
+ const rows=[['Campagne','Entreprise','Canal','Etat','Depenses_FCFA','Budget_FCFA','Prospects','Clients']].concat(CA.map(c=>[c.n,T[c.t],c.ch,c.on?'Actif':'Pause',c.s,c.b,c.p,c.c]));
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='campagnes_apercu.csv';a.click();URL.revokeObjectURL(a.href);
+};
 
-  // Simulateur Assistance IA + Analyse libre
-  const aiScenarios = {
-    lead: {
-      contextTitle: "Entrée brute : message WhatsApp / formulaire",
-      contextText: "« Bonjour, nous gérons 4 points de vente à Douala et recherchons un fournisseur fiable pour des livraisons hebdomadaires dès le mois prochain. Quel est votre délai et vos conditions ? »",
-      resultTitle: "Ce que l'assistance IA produit pour l'équipe",
-      bullets: [
-        "<b>Priorité haute (Lead chaud) :</b> multi-points de vente (4), besoin récurrent hebdomadaire et horizon proche.",
-        "<b>Qualification suggérée :</b> vérifier le volume moyen par semaine, les jours de livraison et les modalités de paiement.",
-        "<b>Brouillon de réponse prêt :</b> accusé de réception rapide + 3 questions courtes pour accélérer la mise en relation."
-      ]
-    },
-    campaign: {
-      contextTitle: "Signal observé sur une source d'acquisition",
-      contextText: "Une campagne Meta Ads génère beaucoup de clics mais le coût par prospect qualifié a augmenté de +24 % sur 7 jours, tandis que WhatsApp / Recherche directe convertit mieux.",
-      resultTitle: "Recommandations d'optimisation proposées par l'IA",
-      bullets: [
-        "<b>Diagnostic probable :</b> ciblage trop large ou décalage entre la promesse de l'annonce et la page d'arrivée.",
-        "<b>Action suggérée :</b> resserrer l'audience sur la zone/secteur cible et tester un appel à l'action direct vers une fiche de qualification.",
-        "<b>Arbitrage budgétaire :</b> réaffecter progressivement une part du budget vers les sources à meilleur taux de conversion."
-      ]
-    },
-    followup: {
-      contextTitle: "Situation commerciale : devis envoyé sans retour",
-      contextText: "Un prospect B2B a reçu une proposition commerciale il y a 4 jours et n'a pas encore répondu malgré un premier échange positif.",
-      resultTitle: "Aide à la relance générée par l'IA",
-      bullets: [
-        "<b>Moment recommandé :</b> relance à J+4 avec un angle utile (lever un point technique ou proposer un échange court de 10 min).",
-        "<b>Message proposé :</b> formulation courtoise, non intrusive, centrée sur la valeur et la disponibilité pour ajuster l'offre.",
-        "<b>Suivi CRM :</b> planifier un rappel automatique si aucune réponse n'est enregistrée sous 48h."
-      ]
-    },
-    exec: {
-      contextTitle: "Besoin : bilan mensuel pour le dirigeant client",
-      contextText: "Le dirigeant d'une entreprise partenaire veut comprendre en 2 minutes si ses investissements digitaux lui rapportent de vrais clients.",
-      resultTitle: "Synthèse claire préparée par l'IA",
-      bullets: [
-        "<b>Résultat global :</b> volume de prospects captés, part de leads qualifiés et nombre de nouveaux clients signés sur la période.",
-        "<b>Lecture par canal :</b> identification de la source la plus rentable et de celle qui nécessite un ajustement.",
-        "<b>Prochaine étape :</b> 2 priorités concrètes pour le mois suivant afin de sécuriser la croissance."
-      ]
-    }
-  };
+const SC={
+lead:['« Nous avons 4 points de vente à Douala et cherchons un fournisseur pour des livraisons hebdomadaires dès le mois prochain. »',['Priorité haute : plusieurs points de vente, besoin récurrent, échéance proche.','À qualifier : volume par semaine, jours de livraison, modalités de paiement.','Réponse suggérée : accusé de réception rapide et trois questions courtes.']],
+camp:['Le coût par prospect d’une campagne Meta a augmenté de 24 % en 7 jours, alors que WhatsApp convertit mieux.',['Cause probable : ciblage trop large ou décalage entre l’annonce et la page d’arrivée.','Action : resserrer l’audience sur la zone cible et diriger vers un formulaire court.','Budget : déplacer progressivement une part vers la source qui convertit le mieux.']],
+rel:['Un devis a été envoyé il y a 4 jours à un prospect B2B, sans réponse.',['Moment : relancer à J+4 avec un angle utile (lever un point, proposer 10 minutes d’échange).','Message : court, courtois, centré sur la valeur.','Suivi : programmer un rappel si aucune réponse sous 48 h.']]};
+function sim(i,b){$('#si').textContent=i;$('#so').innerHTML=b.map(x=>`<li>${esc(x)}</li>`).join('')}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sim(...SC[b.dataset.s]));
+$('#go').onclick=()=>{
+ const r=$('#free').value.trim();if(!r){sim(...SC.lead);return}
+ const u=/urgent|rapide|demain|devis|commande|achat/i.test(r),bd=/budget|co[uû]t|pub|ads/i.test(r);
+ sim('« '+r+' »',[u?'Intention marquée : à traiter en priorité.':'Demande à qualifier : besoin précis, budget, échéance.',bd?'Comparer le coût par prospect et la conversion par source avant de modifier le budget.':'Répondre vite, poser deux ou trois questions de cadrage, planifier un suivi.','Rattacher l’échange à la fiche du prospect, à sa source et à l’entreprise concernée.']);
+};
 
-  const aiOutputBox = document.getElementById('aiOutputBox');
-  const aiBtns = document.querySelectorAll('.ai-sc-btn');
-
-  function renderAiBox(titleIn, textIn, titleOut, bullets) {
-    aiOutputBox.innerHTML = `
-      <div class="ai-input-col">
-        <span class="ai-col-label">${titleIn}</span>
-        <p style="font-size:.9rem;color:#d6e6f5;margin:0">${textIn}</p>
-      </div>
-      <div class="ai-result-col">
-        <span class="ai-col-label">${titleOut}</span>
-        <ul class="ai-bullets">
-          ${bullets.map(item => `<li>${item}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-  }
-
-  function renderAiScenario(key) {
-    const sc = aiScenarios[key] || aiScenarios.lead;
-    renderAiBox(sc.contextTitle, sc.contextText, sc.resultTitle, sc.bullets);
-    aiBtns.forEach(b => b.classList.toggle('active', b.dataset.ai === key));
-  }
-
-  aiBtns.forEach(btn => btn.addEventListener('click', () => renderAiScenario(btn.dataset.ai)));
-
-  document.getElementById('aiAnalyzeBtn').addEventListener('click', () => {
-    const raw = document.getElementById('aiCustomInput').value.trim();
-    if (!raw) {
-      renderAiScenario('lead');
-      return;
-    }
-    aiBtns.forEach(b => b.classList.remove('active'));
-    const lower = raw.toLowerCase();
-    const isUrgent = lower.includes('urgent') || lower.includes('devis') || lower.includes('commande') || lower.includes('achat');
-    const isBudget = lower.includes('budget') || lower.includes('coût') || lower.includes('cout') || lower.includes('pub') || lower.includes('ads');
-
-    renderAiBox(
-      "Situation saisie pour analyse",
-      `« ${raw} »`,
-      "Traitement structuré par l'assistance IA",
-      [
-        `<b>Qualification :</b> ${isUrgent ? 'Intention marquée / besoin actif détecté — à traiter en priorité.' : 'Demande à qualifier — vérifier le besoin précis, le budget et l\'échéance.'}`,
-        `<b>Axe d'action :</b> ${isBudget ? 'Comparer le coût par lead et le taux de conversion réel par source avant de modifier le budget.' : 'Accuser réception rapidement, poser 2 ou 3 questions de cadrage et planifier un suivi.'}`,
-        "<b>Traçabilité CRM :</b> rattacher l'échange à la fiche contact, à la source d'origine et à l'espace de l'entreprise concernée."
-      ]
-    );
-  });
-
-  renderAiScenario('lead');
-
-  // Données dynamiques de l'application métier
-  let campaigns = [
-    { id: 'camp-1', name: 'Acquisition Leads B2B · Entreprise B', tenant: 'Entreprise B · B2B', tags: ['Retargeting', 'B2B'], platform: 'LinkedIn', dates: 'Déc 1, 2026 – Jan 15, 2027', spent: 420000, total: 1000000, leads: 84, conv: 11, health: 82, active: true },
-    { id: 'camp-2', name: 'Promotion Directe · Entreprise A', tenant: 'Entreprise A · B2C', tags: ['Performance', 'B2C'], platform: 'Meta Ads', dates: 'Déc 3, 2026 – Jan 10, 2027', spent: 285000, total: 600000, leads: 142, conv: 19, health: 91, active: true },
-    { id: 'camp-3', name: 'Recherche Intention · Entreprise B', tenant: 'Entreprise B · B2B', tags: ['Seasonal', 'Search'], platform: 'Google Ads', dates: 'Déc 5, 2026 – Fév 2, 2027', spent: 390000, total: 850000, leads: 67, conv: 9, health: 87, active: false },
-    { id: 'camp-4', name: 'Catalogue & Devis · Entreprise C', tenant: 'Entreprise C · Agro', tags: ['Launch', 'Acquisition'], platform: 'WhatsApp Business', dates: 'Déc 8, 2026 – Jan 25, 2027', spent: 145000, total: 450000, leads: 95, conv: 14, health: 93, active: true },
-    { id: 'camp-5', name: 'Visibilité Locale · Entreprise A', tenant: 'Entreprise A · B2C', tags: ['Performance', 'SEO'], platform: 'SEO & Web', dates: 'Nov 20, 2026 – Déc 31, 2026', spent: 180000, total: 350000, leads: 118, conv: 15, health: 78, active: true },
-    { id: 'camp-6', name: 'Recrutement Grossistes · Entreprise C', tenant: 'Entreprise C · Agro', tags: ['Acquisition', 'B2B'], platform: 'LinkedIn', dates: 'Déc 10, 2026 – Fév 15, 2027', spent: 95000, total: 400000, leads: 36, conv: 5, health: 74, active: true }
-  ];
-
-  const stageOrder = ['Nouveau', 'Qualifié', 'Devis / RDV', 'Gagné'];
-  let leadsData = [
-    { id: 'L-101', contact: 'S. Ndongo · Logistique Pro', tenant: 'Entreprise B · B2B', source: 'LinkedIn', scoreIA: 'Chaud (89)', stage: 'Qualifié', nextAction: 'Envoyer proposition & planifier appel' },
-    { id: 'L-102', contact: 'A. Kamga · Boutique Akwa', tenant: 'Entreprise A · B2C', source: 'WhatsApp Business', scoreIA: 'Chaud (92)', stage: 'Devis / RDV', nextAction: 'Confirmer commande & livraison' },
-    { id: 'L-103', contact: 'M. Bella · Négoce Nord', tenant: 'Entreprise C · Agro', source: 'Google Ads', scoreIA: 'Tiède (74)', stage: 'Nouveau', nextAction: 'Qualifier volume mensuel & zone' },
-    { id: 'L-104', contact: 'P. Essomba · Clinique Santé+', tenant: 'Entreprise B · B2B', source: 'SEO & Web', scoreIA: 'Gagné (96)', stage: 'Gagné', nextAction: 'Démarrer suivi onboarding' }
-  ];
-
-  let activeModule = 'campaigns';
-  let activeTenant = 'all';
-  let searchQuery = '';
-  let statusFilter = 'all';
-
-  const wsMain = document.getElementById('wsMainContent');
-  const sideCampCount = document.getElementById('sideCampCount');
-  const sideLeadCount = document.getElementById('sideLeadCount');
-
-  function formatFCFA(num) {
-    return new Intl.NumberFormat('fr-FR').format(Math.round(num)) + ' F';
-  }
-
-  function getFilteredCampaigns() {
-    return campaigns.filter(c => {
-      const matchTenant = activeTenant === 'all' || c.tenant === activeTenant;
-      const matchStatus = statusFilter === 'all' || (statusFilter === 'active' ? c.active : !c.active);
-      const q = searchQuery.trim().toLowerCase();
-      const matchQuery = !q ||
-        c.name.toLowerCase().includes(q) ||
-        c.platform.toLowerCase().includes(q) ||
-        c.tenant.toLowerCase().includes(q) ||
-        c.tags.some(t => t.toLowerCase().includes(q));
-      return matchTenant && matchStatus && matchQuery;
-    });
-  }
-
-  function getFilteredLeads() {
-    return leadsData.filter(l => {
-      const matchTenant = activeTenant === 'all' || l.tenant === activeTenant;
-      const q = searchQuery.trim().toLowerCase();
-      const matchQuery = !q ||
-        l.contact.toLowerCase().includes(q) ||
-        l.source.toLowerCase().includes(q) ||
-        l.stage.toLowerCase().includes(q) ||
-        l.tenant.toLowerCase().includes(q);
-      return matchTenant && matchQuery;
-    });
-  }
-
-  function renderModule() {
-    const list = getFilteredCampaigns();
-    const filteredLeads = getFilteredLeads();
-    sideCampCount.textContent = campaigns.length;
-    sideLeadCount.textContent = leadsData.length;
-
-    const totalSpent = list.reduce((acc, c) => acc + c.spent, 0);
-    const totalBudget = list.reduce((acc, c) => acc + c.total, 0);
-    const totalLeads = list.reduce((acc, c) => acc + c.leads, 0);
-    const totalConv = list.reduce((acc, c) => acc + c.conv, 0);
-    const activeCount = list.filter(c => c.active).length;
-    const convRate = totalLeads > 0 ? ((totalConv / totalLeads) * 100).toFixed(1) : '0.0';
-
-    if (activeModule === 'campaigns') {
-      wsMain.innerHTML = `
-        <div class="ws-header">
-          <div>
-            <h3>Campaigns</h3>
-            <p>Suivi et pilotage des campagnes multi-sources par entreprise et canal</p>
-          </div>
-          <div class="ws-header-actions">
-            <button type="button" class="btn btn-ghost btn-small" id="exportCsvBtn">↓ Export CSV</button>
-            <button type="button" class="btn btn-primary btn-small" id="openCreateModalBtn">+ Create Campaign</button>
-          </div>
-        </div>
-
-        <div class="ws-kpis">
-          <div class="ws-kpi">
-            <div class="ws-kpi-top"><span class="ws-kpi-ico">$</span><span class="ws-trend">+5.2%</span></div>
-            <b>${formatFCFA(totalSpent)}</b>
-            <small>Budget engagé</small>
-            <span>sur ${formatFCFA(totalBudget)} alloués</span>
-          </div>
-          <div class="ws-kpi">
-            <div class="ws-kpi-top"><span class="ws-kpi-ico">◉</span><span class="ws-trend">+12.8%</span></div>
-            <b>${totalLeads}</b>
-            <small>Prospects captés</small>
-            <span>multi-sources traçables</span>
-          </div>
-          <div class="ws-kpi">
-            <div class="ws-kpi-top"><span class="ws-kpi-ico">↗</span><span class="ws-trend">${activeCount}/${list.length}</span></div>
-            <b>${activeCount}</b>
-            <small>Campagnes actives</small>
-            <span>sur ${list.length} affichées</span>
-          </div>
-          <div class="ws-kpi">
-            <div class="ws-kpi-top"><span class="ws-kpi-ico">✦</span><span class="ws-trend target">${totalConv} clients</span></div>
-            <b>${convRate}%</b>
-            <small>Taux de conversion</small>
-            <span>leads → opportunités conclues</span>
-          </div>
-        </div>
-
-        <div class="ws-table-card">
-          <div class="ws-table-bar">
-            <div class="ws-table-title">
-              <strong>Campaigns</strong>
-              <span class="ws-count-pill">${list.length}</span>
-            </div>
-            <div class="ws-table-meta">
-              <span>Périmètre : <b>${activeTenant === 'all' ? 'Toutes entreprises' : activeTenant}</b></span>
-              <select class="ws-filter-select" id="statusFilterSelect">
-                <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>Tous statuts</option>
-                <option value="active" ${statusFilter === 'active' ? 'selected' : ''}>Actives uniquement</option>
-                <option value="paused" ${statusFilter === 'paused' ? 'selected' : ''}>En pause</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-scroll">
-            <table class="camp-table">
-              <thead>
-                <tr>
-                  <th style="width:44px">État</th>
-                  <th>Nom de la campagne & tags</th>
-                  <th>Source / Canal</th>
-                  <th>Période</th>
-                  <th>Budget consommé</th>
-                  <th>Métriques clés</th>
-                  <th>Score</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${list.length ? list.map(c => {
-                  const pct = c.total > 0 ? Math.min(100, Math.round((c.spent / c.total) * 100)) : 0;
-                  const cpl = c.leads > 0 ? formatFCFA(c.spent / c.leads) : '—';
-                  const healthClass = c.health >= 85 ? 'health-high' : (c.health >= 78 ? 'health-mid' : 'health-warn');
-                  return `
-                    <tr class="${c.active ? '' : 'paused-row'}">
-                      <td>
-                        <button type="button" class="toggle-btn ${c.active ? '' : 'is-paused'}" data-toggle="${c.id}" title="${c.active ? 'Mettre en pause' : 'Activer'}">
-                          ${c.active ? '❚❚' : '▶'}
-                        </button>
-                      </td>
-                      <td>
-                        <span class="camp-name">${c.name}</span>
-                        <span class="camp-id">ID: ${c.id} · ${c.tenant}</span>
-                        <div class="camp-tags">
-                          ${c.tags.map((t, idx) => `<span class="ctag ${idx % 2 === 1 ? 'alt' : ''}">${t}</span>`).join('')}
-                        </div>
-                      </td>
-                      <td><span class="plat-badge">${c.platform}</span></td>
-                      <td style="color:#b8cde0;font-size:.74rem">${c.dates}</td>
-                      <td class="budget-box">
-                        <b>${formatFCFA(c.spent)} <span style="font-weight:400">/ ${formatFCFA(c.total)}</span></b>
-                        <span>${pct}% consommé</span>
-                        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                      </td>
-                      <td>
-                        <div class="metrics-col">
-                          <span>◉ <b>${c.leads}</b> leads</span>
-                          <span>✓ <b>${c.conv}</b> clients</span>
-                          <span>$ CPL: <b>${cpl}</b></span>
-                          <span>↗ Conv: <b>${c.leads ? ((c.conv/c.leads)*100).toFixed(1) : 0}%</b></span>
-                        </div>
-                      </td>
-                      <td><div class="health-circle ${healthClass}">${c.health}</div></td>
-                      <td>
-                        <button type="button" class="row-action-btn" data-boost="${c.id}" title="Simuler +5 leads qualifiés">+5 leads</button>
-                      </td>
-                    </tr>
-                  `;
-                }).join('') : `<tr><td colspan="8" style="text-align:center;padding:24px;color:#8ba4bc">Aucune campagne ne correspond au filtre sélectionné.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('statusFilterSelect').addEventListener('change', (e) => {
-        statusFilter = e.target.value;
-        renderModule();
-      });
-
-      document.getElementById('openCreateModalBtn').addEventListener('click', () => {
-        document.getElementById('createCampaignModal').classList.add('open');
-      });
-
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const rows = [
-          ['ID', 'Campagne', 'Entreprise', 'Canal', 'Statut', 'Budget_Consomme_FCFA', 'Budget_Total_FCFA', 'Leads', 'Conversions', 'Score'],
-          ...list.map(c => [c.id, `"${c.name}"`, `"${c.tenant}"`, `"${c.platform}"`, c.active ? 'Actif' : 'Pause', c.spent, c.total, c.leads, c.conv, c.health])
-        ];
-        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(r => r.join(';')).join('\n');
-        const encodedUri = encodeURI(csvContent);
-        const link = document.createElement('a');
-        link.setAttribute('href', encodedUri);
-        link.setAttribute('download', 'digitalswitch_campagnes.csv');
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
-
-      wsMain.querySelectorAll('[data-toggle]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.toggle;
-          campaigns = campaigns.map(c => c.id === id ? { ...c, active: !c.active } : c);
-          renderModule();
-        });
-      });
-
-      wsMain.querySelectorAll('[data-boost]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.boost;
-          campaigns = campaigns.map(c => c.id === id ? { ...c, leads: c.leads + 5, health: Math.min(99, c.health + 2) } : c);
-          renderModule();
-        });
-      });
-    } else if (activeModule === 'audience') {
-      wsMain.innerHTML = `
-        <div class="ws-header">
-          <div>
-            <h3>Audience & Leads (CRM & Qualification)</h3>
-            <p>Suivi des prospects multi-sources, qualification IA et avancement vers la conversion</p>
-          </div>
-          <div class="ws-header-actions">
-            <button type="button" class="btn btn-primary btn-small" id="backToCampaignsBtn">← Retour aux Campaigns</button>
-          </div>
-        </div>
-
-        <div class="ws-table-card">
-          <div class="ws-table-bar">
-            <div class="ws-table-title">
-              <strong>Prospects suivis</strong>
-              <span class="ws-count-pill">${filteredLeads.length}</span>
-            </div>
-            <span style="font-size:.75rem;color:#8ba4bc">Cliquez sur « Étape suivante » pour simuler la progression commerciale</span>
-          </div>
-
-          <div class="table-scroll">
-            <table class="camp-table">
-              <thead>
-                <tr>
-                  <th>Prospect & Entreprise</th>
-                  <th>Source</th>
-                  <th>Scoring IA</th>
-                  <th>Étape pipeline</th>
-                  <th>Action suggérée</th>
-                  <th>Progression</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filteredLeads.length ? filteredLeads.map(l => {
-                  const stageIdx = stageOrder.indexOf(l.stage);
-                  const nextStage = stageOrder[Math.min(stageOrder.length - 1, stageIdx + 1)];
-                  const pillClass = l.stage === 'Gagné' ? 'stage-won' : (l.stage === 'Devis / RDV' ? 'stage-quote' : (l.stage === 'Qualifié' ? 'stage-qual' : 'stage-new'));
-                  return `
-                    <tr>
-                      <td>
-                        <span class="camp-name">${l.contact}</span>
-                        <span class="camp-id">${l.id} · ${l.tenant}</span>
-                      </td>
-                      <td><span class="plat-badge">${l.source}</span></td>
-                      <td><span class="ctag alt">${l.scoreIA}</span></td>
-                      <td><span class="stage-pill ${pillClass}">${l.stage}</span></td>
-                      <td style="color:#c5d8e8;font-size:.76rem">${l.nextAction}</td>
-                      <td>
-                        <button type="button" class="row-action-btn" data-advance="${l.id}">
-                          ${l.stage === 'Gagné' ? '✓ Client signé' : `→ ${nextStage}`}
-                        </button>
-                      </td>
-                    </tr>
-                  `;
-                }).join('') : `<tr><td colspan="6" style="text-align:center;padding:24px;color:#8ba4bc">Aucun prospect sur ce périmètre.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      wsMain.querySelectorAll('[data-advance]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.advance;
-          leadsData = leadsData.map(l => {
-            if (l.id !== id) return l;
-            const idx = stageOrder.indexOf(l.stage);
-            const next = stageOrder[(idx + 1) % stageOrder.length];
-            return { ...l, stage: next };
-          });
-          renderModule();
-        });
-      });
-
-      document.getElementById('backToCampaignsBtn').addEventListener('click', () => {
-        activeModule = 'campaigns';
-        document.querySelectorAll('.ws-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.module === 'campaigns'));
-        renderModule();
-      });
-    } else {
-      const secondaryViews = {
-        insights: {
-          title: 'AI Insights · Assistance intelligente',
-          desc: 'Recommandations générées à partir des données d\'acquisition, de qualification et de conversion de la période.',
-          cards: [
-            ['Qualification des leads', 'Classe les prospects entrants (chaud / tiède / froid) selon l\'intention et le secteur pour accélérer le traitement commercial.'],
-            ['Alertes & optimisation', 'Signale les campagnes dont le coût par prospect dérive et suggère des ajustements de ciblage ou de budget.'],
-            ['Relances & synthèse', 'Propose des trames de relance adaptées et résume les performances mensuelles pour l\'entreprise cliente.']
-          ]
-        },
-        dashboard: {
-          title: 'Dashboard · Vue exécutive',
-          desc: 'Synthèse multi-entreprises des sources d\'acquisition, des prospects qualifiés et des conversions.',
-          cards: [
-            ['Flux multi-sources', '8 canaux actifs (SEO, Meta, Google, LinkedIn, WhatsApp, Email, Partenaires, Web).'],
-            ['Qualification & SLA', 'Chaque lead est attribué avec suivi du délai de prise de contact et des relances.'],
-            ['Isolation multi-tenant', 'Les données de chaque entreprise cliente restent strictement séparées.']
-          ]
-        },
-        analytics: {
-          title: 'Analytics & Attribution ROI',
-          desc: 'Comparaison de la performance des canaux : coût par lead, taux de qualification et retour sur investissement.',
-          cards: [
-            ['Meilleur taux de conversion', 'WhatsApp Business + Landing page dédiée avec qualification rapide.'],
-            ['Meilleur volume B2B', 'LinkedIn & Google Search sur mots-clés à forte intention d\'achat.'],
-            ['Optimisation continue', 'Réallocation du budget vers les campagnes offrant le meilleur coût par client acquis.']
-          ]
-        },
-        journey: {
-          title: 'Customer Journey · Parcours client',
-          desc: 'De la première interaction jusqu\'à la fidélisation : Découverte → Capture → Qualification → Devis/Vente → Fidélisation.',
-          cards: [
-            ['Étape 1 & 2 · Découverte & Capture', 'Accroche ciblée + formulaire clair ou entrée WhatsApp avec suivi de source.'],
-            ['Étape 3 & 4 · Qualification & Closing', 'Vérification du besoin réel, proposition adaptée et relances programmées.'],
-            ['Étape 5 · Fidélisation & Recommandation', 'Suivi post-achat, offres complémentaires et parrainage.']
-          ]
-        }
-      };
-
-      const info = secondaryViews[activeModule] || {
-        title: `${activeModule.charAt(0).toUpperCase() + activeModule.slice(1)} · Module du cahier des charges`,
-        desc: 'Brique fonctionnelle intégrée à l\'architecture globale DIGITAL SWITCH CMR pour le pilotage multi-entreprises.',
-        cards: [
-          ['Rôle dans le système', 'Soutient l\'exécution, la traçabilité ou la gouvernance des campagnes omnicanales.'],
-          ['Intégration multi-tenant', 'Respecte l\'isolation des données et les permissions par rôle utilisateur.'],
-          ['Déploiement évolutif', 'Paramétrable selon les priorités du client et les phases du projet.']
-        ]
-      };
-
-      wsMain.innerHTML = `
-        <div class="ws-header">
-          <div>
-            <h3>${info.title}</h3>
-            <p>${info.desc}</p>
-          </div>
-          <div class="ws-header-actions">
-            <button type="button" class="btn btn-primary btn-small" id="backToCampaignsBtn">← Retour aux Campaigns</button>
-          </div>
-        </div>
-        <div class="grid-3">
-          ${info.cards.map(([h, p]) => `<div class="card"><h4>${h}</h4><p>${p}</p></div>`).join('')}
-        </div>
-      `;
-
-      document.getElementById('backToCampaignsBtn').addEventListener('click', () => {
-        activeModule = 'campaigns';
-        document.querySelectorAll('.ws-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.module === 'campaigns'));
-        renderModule();
-      });
-    }
-  }
-
-  document.querySelectorAll('.ws-nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeModule = btn.dataset.module;
-      document.querySelectorAll('.ws-nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderModule();
-    });
-  });
-
-  document.getElementById('tenantSelect').addEventListener('change', (e) => {
-    activeTenant = e.target.value;
-    renderModule();
-  });
-
-  document.getElementById('wsSearchInput').addEventListener('input', (e) => {
-    searchQuery = e.target.value;
-    if (activeModule !== 'campaigns' && activeModule !== 'audience') {
-      activeModule = 'campaigns';
-      document.querySelectorAll('.ws-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.module === 'campaigns'));
-    }
-    renderModule();
-  });
-
-  // Modale création campagne
-  const modal = document.getElementById('createCampaignModal');
-  document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-  document.getElementById('cancelModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-
-  document.getElementById('newCampaignForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('campNameInput').value.trim();
-    if (!name) return;
-    const tenant = document.getElementById('campTenantInput').value;
-    const platform = document.getElementById('campPlatformInput').value;
-    const total = Number(document.getElementById('campBudgetTotalInput').value) || 500000;
-    const spent = Number(document.getElementById('campBudgetSpentInput').value) || 0;
-    const leads = Number(document.getElementById('campLeadsInput').value) || 0;
-    const conv = Number(document.getElementById('campConvInput').value) || 0;
-
-    campaigns.unshift({
-      id: 'camp-' + (campaigns.length + 1),
-      name,
-      tenant,
-      tags: ['Acquisition', platform.split(' ')[0]],
-      platform,
-      dates: 'Déc 11, 2026 – Jan 31, 2027',
-      spent,
-      total,
-      leads,
-      conv,
-      health: 86,
-      active: true
-    });
-
-    e.target.reset();
-    modal.classList.remove('open');
-    renderModule();
-  });
-
-  renderModule();
-
-  // Configurateur cahier des charges -> formulaire
-  const chipGroups = document.querySelectorAll('.chip-group');
-  const builderSummary = document.getElementById('builderSummary');
-  const applyBuilderBtn = document.getElementById('applyBuilderBtn');
-
-  function updateBuilder() {
-    const sec = document.querySelector('.chip-group[data-group="secteur"] .chip.selected')?.dataset.val || '';
-    const mods = [...document.querySelectorAll('.chip-group[data-group="modules"] .chip.selected')].map(c => c.dataset.val);
-    builderSummary.textContent = `Sélection : ${sec || 'À définir'} · ${mods.length} module(s)`;
-    return { sec, mods };
-  }
-
-  chipGroups.forEach(group => {
-    const isMulti = group.dataset.multi === 'true';
-    group.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (!isMulti) {
-          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-          chip.classList.add('selected');
-        } else {
-          chip.classList.toggle('selected');
-        }
-        updateBuilder();
-      });
-    });
-  });
-
-  applyBuilderBtn.addEventListener('click', () => {
-    const { sec, mods } = updateBuilder();
-    const ta = document.getElementById('message');
-    ta.value = `--- CAHIER DES CHARGES (PRÉ-CADRAGE) ---\n• Secteur : ${sec || 'À définir'}\n• Modules & sources : ${mods.length ? mods.join(', ') : 'À définir'}\n----------------------------------------\n\nPrécisions sur l'entreprise et les objectifs clients : `;
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => ta.focus(), 450);
-  });
-
-  // Formulaire de contact
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('fullName').value.trim();
-    const company = document.getElementById('company').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const message = document.getElementById('message').value.trim();
-
-    if (!name || !company || !email || !message) {
-      formStatus.className = 'form-status error';
-      formStatus.textContent = 'Veuillez remplir tous les champs obligatoires (*).';
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      formStatus.className = 'form-status error';
-      formStatus.textContent = 'Veuillez saisir une adresse email valide.';
-      return;
-    }
-    formStatus.className = 'form-status success';
-    formStatus.textContent = `Merci ${name}. Votre demande pour "${company}" a bien été prise en compte.`;
-    contactForm.reset();
-  });
-
-  // Reveal, ScrollSpy & Retour en haut
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  const backTop = document.getElementById('backTop');
-  const sections = document.querySelectorAll('main section[id]');
-  const navAnchors = document.querySelectorAll('.nav-links a');
-
-  window.addEventListener('scroll', () => {
-    backTop.classList.toggle('show', window.scrollY > 480);
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 135) current = s.id; });
-    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
-  }, { passive: true });
-
-  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-});
+$('#f').onsubmit=e=>{
+ e.preventDefault();const d=new FormData(e.target),v=k=>(d.get(k)||'').trim(),s=$('#st');
+ if(!v('n')||!v('e')||!v('c')||!v('m')){s.className='st err';s.textContent='Merci de remplir tous les champs.';return}
+ const txt=`Bonjour, je suis ${v('n')} (${v('e')}). Contact : ${v('c')}.\n${v('m')}`;
+ window.open(`https://wa.me/${CFG.wa}?text=${encodeURIComponent(txt)}`,'_blank','noopener');
+ s.className='st ok';s.textContent='WhatsApp s’ouvre avec votre message prêt à envoyer. Vous pouvez aussi écrire à '+CFG.mail+'.';
+};
+$('#wa').textContent='+'+CFG.wa.replace(/^(\d{3})(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5 $6');
+$('#mail').textContent=CFG.mail;$('#mail').href='mailto:'+CFG.mail+'?subject='+encodeURIComponent('Pilote marketing omnicanal');
+if(CFG.github){$('#gh').href=CFG.github;$('#gh').hidden=false}
+$('#yr').textContent=new Date().getFullYear();
+sim(...SC.lead);render();
 </script>
 </body>
 </html>
